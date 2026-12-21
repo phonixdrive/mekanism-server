@@ -59,10 +59,12 @@ foreach ($f in $files) {
   $idx += "`n[[files]]`nfile = `"$rel`"`nhash = `"$(Get-Sum $f.FullName SHA256)`"`n"
   if ($rel -like 'mods/*.pw.toml') { $idx += "metafile = true`n" }
 }
+$oldIdx = if (Test-Path "$pack\index.toml") { [IO.File]::ReadAllText("$pack\index.toml") } else { '' }
 Write-Text "$pack\index.toml" $idx
 
-# version bumps every build so clients always notice changes
-$stamp = Get-Date -Format 'yyyy.MM.dd.HHmm'
+# version only changes when the pack contents change
+$stamp = if ($oldIdx -eq ($idx -replace "`r`n", "`n") -and (Test-Path "$root\pack-version.txt")) {
+  (Get-Content "$root\pack-version.txt" -Raw).Trim() } else { Get-Date -Format 'yyyy.MM.dd.HHmm' }
 Write-Text "$pack\pack.toml" @"
 name = "Mekanism + Bosses"
 author = "Server admin"
