@@ -136,7 +136,7 @@ async function loadMods() {
     box.innerHTML = mods.map(m => `
       <a class="mod" href="${esc(m.url)}" target="_blank" rel="noopener">
         <img alt="" loading="lazy" src="${esc(m.icon || '')}">
-        <div><b>${esc(m.name)}</b><span>${esc(m.desc)}</span><span class="v">${esc(m.version)}</span></div>
+        <div><b>${esc(m.name)}</b><span>${esc(m.desc)}</span><span class="v">${esc(m.version)}${m.serverOnly ? ' · server only, nothing to install' : ''}</span></div>
       </a>`).join('');
   } catch { box.textContent = "Couldn't load the mod list."; }
 }

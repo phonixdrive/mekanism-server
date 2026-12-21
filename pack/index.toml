@@ -5,6 +5,11 @@ file = "config/mutantmonsters-common.toml"
 hash = "8b1d70a0e8ee521ca531737eb58668e54a398023e667595a1321b7d5ce6635cd"
 
 [[files]]
+file = "mods/craterlib.pw.toml"
+hash = "6668227c925340df174c6b7d94125b0e35f935bf3645e54c6e5a354cb79338f1"
+metafile = true
+
+[[files]]
 file = "mods/curios.pw.toml"
 hash = "de4a8dcb3e5a6a595e891126561dbbead801efead40458827ac55e67bef546b6"
 metafile = true
@@ -92,4 +97,9 @@ metafile = true
 [[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "4027d3edaa4a15757fd4acfd962179e539f0efcca2edb797ae8e4976bde36bbe"
+metafile = true
+
+[[files]]
+file = "mods/sdlink.pw.toml"
+hash = "75365c9726f46795ed12a49a31ef8fc3dd069287ca2ae607d6cf6d6ebda90950"
 metafile = true

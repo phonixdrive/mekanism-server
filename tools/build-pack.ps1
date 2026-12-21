@@ -6,6 +6,8 @@ param(
   [string]$PackUrl = ''   # e.g. https://USER.github.io/REPO/pack/pack.toml
 )
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+# libraries that only server-only mods need (Modrinth marks them optional on clients)
+$ServerOnly = @('craterlib')
 [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
 $root = Split-Path $PSScriptRoot -Parent
 $pack = Join-Path $root 'pack'
@@ -27,10 +29,12 @@ foreach ($j in Get-ChildItem "$Server\mods\*.jar" | Sort-Object Name) {
   $f = $v.files | Where-Object { $_.hashes.sha1 -eq $sha1 } | Select-Object -First 1
   if (-not $f) { throw "Not on Modrinth: $($j.Name)" }
   $p = Invoke-RestMethod "https://api.modrinth.com/v2/project/$($v.project_id)"
+  # server-only mods (and their libraries) are never sent to players' Prism
+  $side = if ($p.client_side -eq 'unsupported' -or $p.slug -in $ServerOnly) { 'server' } else { 'both' }
   $toml = @"
 name = "$(Esc $p.title)"
 filename = "$(Esc $j.Name)"
-side = "both"
+side = "$side"
 
 [download]
 url = "$([uri]::new($f.url).AbsoluteUri)"
@@ -43,7 +47,7 @@ mod-id = "$($v.project_id)"
 version = "$($v.id)"
 "@
   Write-Text "$pack\mods\$($p.slug).pw.toml" $toml
-  $mods += [ordered]@{ name = $p.title; slug = $p.slug; version = $v.version_number; file = $j.Name
+  $mods += [ordered]@{ name = $p.title; slug = $p.slug; version = $v.version_number; file = $j.Name; serverOnly = ($side -eq 'server')
     url = "https://modrinth.com/mod/$($p.slug)"; icon = $p.icon_url; desc = $p.description }
 }
 
