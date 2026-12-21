@@ -107,6 +107,14 @@ PreLaunchCommand="`$INST_JAVA" -jar packwiz-installer-bootstrap.jar $PackUrl
   [IO.File]::WriteAllText("$tmp\mmc-pack.json", '{"formatVersion":1,"components":[{"uid":"net.minecraft","version":"1.21.1","important":true},{"uid":"net.neoforged","version":"21.1.268"}]}', $u8)
   New-Item -ItemType Directory -Force "$root\downloads" | Out-Null
   $zip = "$root\downloads\Mekanism-Bosses-Prism.zip"
+  $same = $false
+  if (Test-Path $zip) {
+    $old = [IO.Compression.ZipFile]::OpenRead($zip)
+    $e = $old.GetEntry('instance.cfg')
+    if ($e) { $r = New-Object IO.StreamReader($e.Open()); $same = ($r.ReadToEnd() -eq [IO.File]::ReadAllText("$tmp\instance.cfg")); $r.Close() }
+    $old.Dispose()
+  }
+  if ($same) { Remove-Item $tmp -Recurse -Force; "Built pack $stamp with $($mods.Count) mods"; return }
   if (Test-Path $zip) { Remove-Item $zip }
   $z = [IO.Compression.ZipFile]::Open($zip, 'Create')
   foreach ($e in 'instance.cfg', 'mmc-pack.json', '.minecraft/packwiz-installer-bootstrap.jar') {
