@@ -1,0 +1,95 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/mutantmonsters-common.toml"
+hash = "8b1d70a0e8ee521ca531737eb58668e54a398023e667595a1321b7d5ce6635cd"
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "de4a8dcb3e5a6a595e891126561dbbead801efead40458827ac55e67bef546b6"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "22f2fc21400406970452e2afb0897e535ccd5edb5369ec21a757bd00944b5c58"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "3cfb49d24b7319fbfa811fcaaf2da49a674463be4696565f9eabcd960218de42"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-mekanism-multiblocks.pw.toml"
+hash = "dee29d5459c8f05abcb456aad687c1c745bde68fde94c8efbe126814f1be1106"
+metafile = true
+
+[[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "df3ab3931ac6ac11018f1bc7d14678f17db1e760b4ab56480e537b3d8be27ea8"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "d14a77163f55f6698ba1ea6b3ca9dbd2e4e74758d797b22aa49382d07eebe9ad"
+metafile = true
+
+[[files]]
+file = "mods/mekanism.pw.toml"
+hash = "8eecc6c8cdac9e63c4008153a820b18f748b033561511d6e635cafc7a6ef9c1a"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-additions.pw.toml"
+hash = "89c8c800f4fe44075a7e9423b6ac9611dd9df927ed58b709433d1fac056d4a11"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-generators.pw.toml"
+hash = "2d34e87816208b6c1a0e951c38e48569aaf141df7c9c3dfc3d79b3802f92337d"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-lasers.pw.toml"
+hash = "b67410af28a8c676be1b9ce11e825fbfd0e06f5d62f1190151f86d3f1e7b790e"
+metafile = true
+
+[[files]]
+file = "mods/mekanismmoremachine.pw.toml"
+hash = "890afad01d1b67addfedf719da14e3ecd0636ea77fe252f61d0d3ec5e6bb1d65"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-tools.pw.toml"
+hash = "39fef5ebc89ab7a112a7bfa7fe097f18234a8cf2566dc6c2bb0e9b32fe9c1b99"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-unleashed.pw.toml"
+hash = "472a1361f1824573908f632c7941b8ba42ee8df1f99fca6e74b66ad2214fd3cf"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "3afae451e71f8352345f687daf96fe81037b4530b386f9b11768b392a904746b"
+metafile = true
+
+[[files]]
+file = "mods/mowzies-cataclysm.pw.toml"
+hash = "20c883e7f9d79bfc4f2728d5a068bdf9e00d92e653baed04ed4f359d337a08f4"
+metafile = true
+
+[[files]]
+file = "mods/mowzies-mobs.pw.toml"
+hash = "49fb2c91310b2085f4d2716ad4afeac89e87e5f7f68962266a8dc2c9ada43120"
+metafile = true
+
+[[files]]
+file = "mods/mutant-monsters.pw.toml"
+hash = "325e4091ed1bdcc196dc5a0dafe55fbadfbddd9535da56d2878ddda1d28f6ac1"
+metafile = true
+
+[[files]]
+file = "mods/puzzles-lib.pw.toml"
+hash = "4027d3edaa4a15757fd4acfd962179e539f0efcca2edb797ae8e4976bde36bbe"
+metafile = true

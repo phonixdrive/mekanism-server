@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mekanism + Bosses Server</title>
+<meta name="description" content="Status, mod list and one-click Prism install for our Mekanism + Bosses Minecraft server.">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232c; --line:#2a323d;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#3fb6ff; --ok:#3ecf74; --bad:#ff5d5d; --warn:#f2b84b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  h1{margin:0;font-size:28px;letter-spacing:.2px}
+  h1 small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:2px}
+  h2{font-size:20px;margin:0 0 14px}
+  nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
+  nav a:hover{color:var(--text)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+  .status{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--muted);margin-right:8px;vertical-align:middle}
+  .dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)} .dot.off{background:var(--bad)}
+  .state{font-size:22px;font-weight:700}
+  .meta{color:var(--muted);font-size:14px;margin-top:4px}
+  .addr{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .addr code{font-size:18px;font-weight:600}
+  button,.btn{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#04121c;font-weight:700;text-decoration:none;display:inline-block}
+  button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;padding:6px 10px}
+  .btn.big{font-size:18px;padding:14px 22px}
+  .players{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .player{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 12px 4px 4px;font-size:14px}
+  .player img{width:24px;height:24px;border-radius:5px;image-rendering:pixelated}
+  ol.steps{margin:0;padding-left:22px} ol.steps li{margin-bottom:12px}
+  .note{background:var(--panel2);border-left:3px solid var(--warn);padding:10px 14px;border-radius:6px;color:var(--muted);font-size:14px;margin-top:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .mod{display:flex;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;text-decoration:none;color:inherit}
+  .mod:hover{border-color:var(--accent)}
+  .mod img{width:44px;height:44px;border-radius:8px;flex:none;background:#000}
+  .mod b{display:block;font-size:15px} .mod span{display:block;color:var(--muted);font-size:13px}
+  .mod .v{color:var(--accent);font-size:12px;margin-top:2px}
+  .pill{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+  @media (max-width:640px){.status{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mekanism + Bosses<small>Minecraft 1.21.1 · NeoForge · modded survival</small></h1>
+    <nav><a href="#status">Status</a><a href="#install">Install</a><a href="#mods">Mods</a></nav>
+  </header>
+
+  <section class="card" id="status">
+    <div class="status">
+      <div>
+        <div class="state"><span class="dot" id="dot"></span><span id="state">Checking…</span></div>
+        <div class="meta" id="meta">Asking the server…</div>
+      </div>
+      <div class="addr"><code id="ip">74.70.110.242</code><button class="ghost" id="copy">Copy</button></div>
+    </div>
+    <div class="players" id="players"></div>
+    <div class="meta" style="margin-top:12px">Updates every 60 seconds. The status can lag up to a minute.</div>
+  </section>
+
+  <section class="card" id="install">
+    <h2>Install (one time, about 2 minutes)</h2>
+    <ol class="steps">
+      <li>Install <a href="https://prismlauncher.org/download/" target="_blank" rel="noopener">Prism Launcher</a> and sign in with the Microsoft account that owns Minecraft.</li>
+      <li><a class="btn" id="dl" href="downloads/Mekanism-Bosses-Prism.zip" download>Download the Prism file</a></li>
+      <li>Drag the downloaded file into the Prism window and click <b>OK</b>.<br>
+        <span class="meta">Or: <b>Add Instance → Import</b> and pick the file.</span></li>
+      <li>Click <b>Launch</b>. The first time, a small window downloads every mod, which takes a minute. If Prism asks for Java, let it download <b>Java 21</b>.</li>
+      <li>In Minecraft: <b>Multiplayer → Add Server</b>, enter <code>74.70.110.242</code> and join.</li>
+    </ol>
+    <div class="note"><b>Updates are automatic.</b> Every time you click Launch, it checks this page's mod list and adds, updates or removes mods to match the server. You never need to download anything again.</div>
+    <div class="note"><b>Can't join?</b> Ask the owner to add you to the whitelist. If you already had an older Mekanism instance in Prism, use this new one instead, since the old one won't update itself.</div>
+  </section>
+
+  <section class="card" id="mods">
+    <h2>Mods <span class="pill" id="modcount"></span><span class="pill" id="packver"></span></h2>
+    <div class="grid" id="modlist"></div>
+  </section>
+
+  <footer>Status from <a href="https://mcsrvstat.us" target="_blank" rel="noopener">mcsrvstat.us</a> · Mod info from <a href="https://modrinth.com" target="_blank" rel="noopener">Modrinth</a></footer>
+</div>
+
+<script>
+const IP = document.getElementById('ip').textContent.trim();
+
+document.getElementById('copy').onclick = async (e) => {
+  try { await navigator.clipboard.writeText(IP); e.target.textContent = 'Copied!'; }
+  catch { e.target.textContent = 'Copy failed'; }
+  setTimeout(() => e.target.textContent = 'Copy', 1500);
+};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function refreshStatus() {
+  const dot = document.getElementById('dot'), state = document.getElementById('state'),
+        meta = document.getElementById('meta'), list = document.getElementById('players');
+  try {
+    const r = await fetch('https://api.mcsrvstat.us/3/' + IP, { cache: 'no-store' });
+    const s = await r.json();
+    if (s.online) {
+      dot.className = 'dot on'; state.textContent = 'Online';
+      const n = s.players?.online ?? 0, max = s.players?.max ?? '?';
+      meta.textContent = `${n} / ${max} players · ${s.version || 'Minecraft 1.21.1'}`;
+      const names = (s.players?.list || []).map(p => p.name);
+      list.innerHTML = names.length
+        ? names.map(n => `<div class="player"><img alt="" src="https://mc-heads.net/avatar/${encodeURIComponent(n)}/24">${esc(n)}</div>`).join('')
+        : (n ? '' : '<span class="meta">Nobody is on right now.</span>');
+    } else {
+      dot.className = 'dot off'; state.textContent = 'Offline';
+      meta.textContent = 'The server PC is off or restarting.'; list.innerHTML = '';
+    }
+  } catch {
+    dot.className = 'dot'; state.textContent = 'Unknown';
+    meta.textContent = "Couldn't reach the status service. Try again in a minute."; list.innerHTML = '';
+  }
+}
+
+async function loadMods() {
+  const box = document.getElementById('modlist');
+  try {
+    const [mods, ver] = await Promise.all([
+      fetch('mods.json', { cache: 'no-store' }).then(r => r.json()),
+      fetch('pack-version.txt', { cache: 'no-store' }).then(r => r.text()).catch(() => '')
+    ]);
+    mods.sort((a, b) => a.name.localeCompare(b.name));
+    document.getElementById('modcount').textContent = mods.length + ' mods';
+    if (ver.trim()) document.getElementById('packver').textContent = 'pack ' + ver.trim();
+    box.innerHTML = mods.map(m => `
+      <a class="mod" href="${esc(m.url)}" target="_blank" rel="noopener">
+        <img alt="" loading="lazy" src="${esc(m.icon || '')}">
+        <div><b>${esc(m.name)}</b><span>${esc(m.desc)}</span><span class="v">${esc(m.version)}</span></div>
+      </a>`).join('');
+  } catch { box.textContent = "Couldn't load the mod list."; }
+}
+
+refreshStatus(); loadMods();
+setInterval(refreshStatus, 60000);
+</script>
+</body>
+</html>

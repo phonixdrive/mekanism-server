@@ -1,0 +1,13 @@
+name = "Mekanism + Bosses"
+author = "Server admin"
+version = "2026.12.21.1102"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "f5d98f4a2fb0bdfcb42b29c88b2cae4f6cb9afb20c8bf56ff04cd8728750e63a"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"
