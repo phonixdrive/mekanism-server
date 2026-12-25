@@ -19,14 +19,14 @@ function Esc($s) { $s -replace '\\', '\\' -replace '"', '\"' }
 if ($PackUrl -eq '' -and (Test-Path "$root\site.json")) { $PackUrl = (Get-Content "$root\site.json" -Raw | ConvertFrom-Json).packUrl }
 
 # fresh mods folder in the pack
-if (Test-Path "$pack\mods") { Remove-Item "$pack\mods" -Recurse -Force }
-New-Item -ItemType Directory -Force "$pack\mods", "$pack\config" | Out-Null
+foreach ($d in 'mods', 'shaderpacks') { if (Test-Path "$pack\$d") { Remove-Item "$pack\$d" -Recurse -Force } }
+New-Item -ItemType Directory -Force "$pack\mods", "$pack\shaderpacks", "$pack\config" | Out-Null
 
 $mods = @()
-# client-mods\ holds mods only players need (not loaded by the server)
-$jars = @(Get-ChildItem "$Server\mods\*.jar") + @(Get-ChildItem "$Server\client-mods\*.jar" -ErrorAction SilentlyContinue)
+# client-mods\ and client-shaderpacks\ hold things only players need (not loaded by the server)
+$jars = @(Get-ChildItem "$Server\mods\*.jar") + @(Get-ChildItem "$Server\client-mods\*.jar", "$Server\client-shaderpacks\*.zip" -ErrorAction SilentlyContinue)
 foreach ($j in $jars | Sort-Object Name) {
-  $sha1 = Get-Sum $j.FullName SHA1; $client = $j.Directory.Name -eq 'client-mods'
+  $sha1 = Get-Sum $j.FullName SHA1; $client = $j.Directory.Name -like 'client-*'; $shader = $j.Extension -eq '.zip'
   $v = Invoke-RestMethod "https://api.modrinth.com/v2/version_file/$sha1"
   $f = $v.files | Where-Object { $_.hashes.sha1 -eq $sha1 } | Select-Object -First 1
   if (-not $f) { throw "Not on Modrinth: $($j.Name)" }
@@ -48,9 +48,9 @@ hash = "$($f.hashes.sha512)"
 mod-id = "$($v.project_id)"
 version = "$($v.id)"
 "@
-  Write-Text "$pack\mods\$($p.slug).pw.toml" $toml
-  $mods += [ordered]@{ name = $p.title; slug = $p.slug; version = $v.version_number; file = $j.Name; serverOnly = ($side -eq 'server'); clientOnly = $client
-    url = "https://modrinth.com/mod/$($p.slug)"; icon = $p.icon_url; desc = $p.description }
+  Write-Text "$pack\$(if ($shader) { 'shaderpacks' } else { 'mods' })\$($p.slug).pw.toml" $toml
+  $mods += [ordered]@{ name = $p.title; slug = $p.slug; version = $v.version_number; file = $j.Name; serverOnly = ($side -eq 'server'); clientOnly = $client; shader = $shader
+    url = "https://modrinth.com/$(if ($shader) { 'shader' } else { 'mod' })/$($p.slug)"; icon = $p.icon_url; desc = $p.description }
 }
 
 # configs everyone should share
@@ -63,7 +63,7 @@ $files = Get-ChildItem $pack -Recurse -File | Where-Object { $_.Name -notin 'pac
 foreach ($f in $files) {
   $rel = $f.FullName.Substring($pack.Length + 1) -replace '\\', '/'
   $idx += "`n[[files]]`nfile = `"$rel`"`nhash = `"$(Get-Sum $f.FullName SHA256)`"`n"
-  if ($rel -like 'mods/*.pw.toml') { $idx += "metafile = true`n" }
+  if ($rel -like '*.pw.toml') { $idx += "metafile = true`n" }
 }
 $oldIdx = if (Test-Path "$pack\index.toml") { [IO.File]::ReadAllText("$pack\index.toml") } else { '' }
 Write-Text "$pack\index.toml" $idx

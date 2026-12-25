@@ -6,6 +6,7 @@
         "file":  "architectury-13.0.12-neoforge.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/architectury-api",
         "icon":  "https://cdn.modrinth.com/data/lhGA9TYQ/05fe3a61c28faaccaec3533b92e1b321edde7bf6_96.webp",
         "desc":  "An intermediary api aimed to ease developing multiplatform mods."
@@ -17,6 +18,7 @@
         "file":  "athena-neoforge-1.21.1-4.0.6.jar",
         "serverOnly":  false,
         "clientOnly":  true,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/athena-ctm",
         "icon":  "https://cdn.modrinth.com/data/b1ZV3DIJ/3dec7dd828894a4c5c6d98eaf960e9a418647b55_96.webp",
         "desc":  "A crossplatform (Forge/Fabric) solution to connected block textures for 1.19.4+"
@@ -28,9 +30,22 @@
         "file":  "Atlas-Lib-1.21.0-1.1.14.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/atlas-lib",
         "icon":  "https://cdn.modrinth.com/data/G6VHtQr4/233a932b9fe7e8563f79bbcbccca48fd446e5124_96.webp",
         "desc":  "A library for shared code between minecraft mods."
+    },
+    {
+        "name":  "Bliss Shaders",
+        "slug":  "bliss-shader",
+        "version":  "2.1.2",
+        "file":  "Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  true,
+        "url":  "https://modrinth.com/shader/bliss-shader",
+        "icon":  "https://cdn.modrinth.com/data/ZvMtQlho/90145c971ea24387775108fc86c89bed9bd2c8f1_96.webp",
+        "desc":  "A well performing fantasy styled shaderpack with emphasis on scene variation and customization."
     },
     {
         "name":  "Born in Chaos",
@@ -39,9 +54,22 @@
         "file":  "born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/borninchaos",
         "icon":  "https://cdn.modrinth.com/data/1kcHy4de/2681453b4ba4b411834b0941149dd6abbe8cb3ea_96.webp",
         "desc":  "Adds a lot of aggressive mobs, with their unique properties that can diversify and complicate your survival. Also adds new structures, equipment, blocks and achievements."
+    },
+    {
+        "name":  "BSL Shaders",
+        "slug":  "bsl-shaders",
+        "version":  "10.1.9",
+        "file":  "BSL_v10.1.9.zip",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  true,
+        "url":  "https://modrinth.com/shader/bsl-shaders",
+        "icon":  "https://cdn.modrinth.com/data/Q1vvjJYV/2a611a3cb434fb52fb81fa5dace13c5d8b67e55d_96.webp",
+        "desc":  "Shaderpack for Minecraft: Java Edition. It\u0027s bright, colorful, and distinct."
     },
     {
         "name":  "Champions-Unofficial",
@@ -50,6 +78,7 @@
         "file":  "champions-neoforge-21.1.1.7.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/champions-unofficial",
         "icon":  "https://cdn.modrinth.com/data/VJZc5cJx/e59993633a293b71ef3d13a636168de34902b9db.png",
         "desc":  "This mod is an unofficial port of the Champions mod for higher version."
@@ -61,6 +90,7 @@
         "file":  "chisel-neoforge-2.0.2+mc1.21.1.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/chisel-reborn",
         "icon":  "https://cdn.modrinth.com/data/4KWv7wbN/icon.png",
         "desc":  "Adds lots of blocks that are variations of vanilla blocks"
@@ -72,9 +102,34 @@
         "file":  "collective-1.21.1-9.8.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/collective",
         "icon":  "https://cdn.modrinth.com/data/e0M1UDsY/f5e4fe9ac298e2c14591920d6bda937c566accd0_96.webp",
         "desc":  "ð Collective is a shared library with common code for all of Serilum\u0027s mods."
+    },
+    {
+        "name":  "Complementary Shaders - Reimagined",
+        "slug":  "complementary-reimagined",
+        "version":  "r5.10.1",
+        "file":  "ComplementaryReimagined_r5.10.1.zip",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  true,
+        "url":  "https://modrinth.com/shader/complementary-reimagined",
+        "icon":  "https://cdn.modrinth.com/data/HVnmMxH1/79cb7c8123bbc54945305b2ebad6b8881efdf5f8_96.webp",
+        "desc":  "Preserving the elements of Minecraft with exceptional quality, detail, and performance."
+    },
+    {
+        "name":  "Complementary Shaders - Unbound",
+        "slug":  "complementary-unbound",
+        "version":  "r5.10.1",
+        "file":  "ComplementaryUnbound_r5.10.1.zip",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  true,
+        "url":  "https://modrinth.com/shader/complementary-unbound",
+        "icon":  "https://cdn.modrinth.com/data/R6NEzAwj/c85ce4049aac76360d2cd24fd9a7003de01ef312_96.webp",
+        "desc":  "Transforming the visuals of Minecraft with exceptional quality, detail, and performance."
     },
     {
         "name":  "CraterLib",
@@ -83,6 +138,7 @@
         "file":  "CraterLib-Neoforge-1.21-3.1.3.jar",
         "serverOnly":  true,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/craterlib",
         "icon":  "https://cdn.modrinth.com/data/Nn8Wasaq/67adb90c42e20705a98813bef7bf9779984f4cf5_96.webp",
         "desc":  "A Universal Modding API and Utilities library"
@@ -94,6 +150,7 @@
         "file":  "CreeperOverhaul-neoforge-1.21.1-4.0.6.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/creeper-overhaul",
         "icon":  "https://cdn.modrinth.com/data/MI1LWe93/d42fb7a69f1e7a86584fa1ed43520af98acec065.png",
         "desc":  "A mod which overhauls the vanilla creepers!"
@@ -105,6 +162,7 @@
         "file":  "cryonicconfig-neoforge-1.0.1+mc1.21.11.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/cryonicconfig",
         "icon":  "https://cdn.modrinth.com/data/oEhQIkOs/8f60f42787aa349d25279bf86be7eeeef0237840_96.webp",
         "desc":  "Chill Minimal Config API"
@@ -116,6 +174,7 @@
         "file":  "curios-neoforge-9.6.1+1.21.1.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/curios",
         "icon":  "https://cdn.modrinth.com/data/vvuO3ImH/2a7323ca80849de0bcb50299e18acdf8bf394682.png",
         "desc":  "A flexible and expandable accessory/equipment API for users and developers."
@@ -127,6 +186,7 @@
         "file":  "EasyShulkerBoxes-v21.1.3-1.21.1-NeoForge.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/easy-shulker-boxes",
         "icon":  "https://cdn.modrinth.com/data/gA5euN8S/b317f8c98e0f5c3ad1c53ee5690c0c55c0de8fad_96.webp",
         "desc":  "Supercharge shulker boxes with browsing, inserting and extracting contents directly from your inventory."
@@ -138,6 +198,7 @@
         "file":  "effortlessbuilding-4.2+1.21.1.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/effortless-building",
         "icon":  "https://cdn.modrinth.com/data/DYtfQEYj/b603078cd4d70db57569070826f466cd7540fd56_96.webp",
         "desc":  "Makes building easier by providing tools like mirrors, arrays, build modes and a block randomizer. For survival and creative mode."
@@ -149,6 +210,7 @@
         "file":  "endermanoverhaul-neoforge-1.21.1-2.0.3.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/enderman-overhaul",
         "icon":  "https://cdn.modrinth.com/data/Lq6ojcWv/bd2b1e2cc0a730dbefcb1604638e34b9bed21d85.png",
         "desc":  "Enderman Overhaul adds over 20 new enderman variants, each with their own sounds, models, and animations!"
@@ -160,6 +222,7 @@
         "file":  "factory_blocks-neoforge-1.4.3+mc1.21.1.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/factory-blocks",
         "icon":  "https://cdn.modrinth.com/data/ht0eTMEs/94328ee3516fd051e107c1527012002be7560dc7_96.webp",
         "desc":  "Adds Factory Blocks to Minecraft"
@@ -171,6 +234,7 @@
         "file":  "FramedBlocks-10.6.3.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/framedblocks",
         "icon":  "https://cdn.modrinth.com/data/wbgfS34j/9e1c5293570d9822e51b99a385e25835f2ee6b1d.png",
         "desc":  "Fancy building blocks"
@@ -182,6 +246,7 @@
         "file":  "geckolib-neoforge-1.21.1-4.9.6.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/geckolib",
         "icon":  "https://cdn.modrinth.com/data/8BmcQJ2H/012d1aadbc754995de66e8c149a56aa10b63fe05_96.webp",
         "desc":  "A 3D animation library for entities, blocks, items, armor, and more!"
@@ -193,6 +258,7 @@
         "file":  "graveyard-NEOFORGE-4.0.1+mc1.21.1.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/the-graveyard-fabric",
         "icon":  "https://cdn.modrinth.com/data/QivVPB8W/0549285b940156bca595f49a05aaf22916e87b0f_96.webp",
         "desc":  "A mod that adds structures, mobs, bosses and blocks themed around the graveyard."
@@ -204,9 +270,22 @@
         "file":  "IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/illager-invasion",
         "icon":  "https://cdn.modrinth.com/data/jSV9w0J5/03f8cea7f5184d88454f7bf63f2b3c3a85577b1e_96.webp",
         "desc":  "The illagers are back! Be ready to fight new foes. A port of Illager Expansion."
+    },
+    {
+        "name":  "Iris Shaders",
+        "slug":  "iris",
+        "version":  "1.8.14-beta.1+1.21.1-neoforge",
+        "file":  "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/iris",
+        "icon":  "https://cdn.modrinth.com/data/YL57xq9U/18d0e7f076d3d6ed5bedd472b853909aac5da202_96.webp",
+        "desc":  "A modern shader pack loader for Minecraft intended to be compatible with existing OptiFine shader packs"
     },
     {
         "name":  "Just Enough Items (JEI)",
@@ -215,6 +294,7 @@
         "file":  "jei-1.21.1-neoforge-19.76.1.484.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/jei",
         "icon":  "https://cdn.modrinth.com/data/u6dRKJwZ/4a3f18ac0d096c9f8e9176984c44be4e58f94c89_96.webp",
         "desc":  "View Items and Recipes"
@@ -226,6 +306,7 @@
         "file":  "JustEnoughMekanismMultiblocks-1.21.1-7.21.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/just-enough-mekanism-multiblocks",
         "icon":  "https://cdn.modrinth.com/data/kRaE85yQ/0c8e3095850e2418c096f2ff78103c5f3c3f6871_96.webp",
         "desc":  "Add JEI page for calculate mekanism multiblock cost"
@@ -237,6 +318,7 @@
         "file":  "L_Ender\u0027s Cataclysm 1.21.1-3.33.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/l_enders-cataclysm",
         "icon":  "https://cdn.modrinth.com/data/46KJle7n/4de43b519c4b4ce09c5a3155e908da446dbf455a_96.webp",
         "desc":  "Cataclysm is a mod that adds difficult dungeons, challenging boss-fights and powerful items."
@@ -248,9 +330,22 @@
         "file":  "lionfishapi-3.1.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/lionfish-api",
         "icon":  "https://cdn.modrinth.com/data/FoVacERa/7b51d905c1cb378b9fa99327107b9d518effe54e.png",
         "desc":  "Very Light Animation Api"
+    },
+    {
+        "name":  "Lithium",
+        "slug":  "lithium",
+        "version":  "mc1.21.1-0.15.4-neoforge",
+        "file":  "lithium-neoforge-0.15.4+mc1.21.1.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/lithium",
+        "icon":  "https://cdn.modrinth.com/data/gvQqBUqZ/bcc8686c13af0143adf4285d741256af824f70b7_96.webp",
+        "desc":  "No-compromises game logic optimization mod, useful for both single-player games and multi-player servers."
     },
     {
         "name":  "Measurements",
@@ -259,6 +354,7 @@
         "file":  "Measurements-neoforge-1.21.1-3.0.3.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/measurements",
         "icon":  "https://cdn.modrinth.com/data/wLINU2AB/icon.png",
         "desc":  "Allows measuring distance using a tape measure."
@@ -270,6 +366,7 @@
         "file":  "mekanism_lasers-1.1.10.3-c.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanism-lasers",
         "icon":  "https://cdn.modrinth.com/data/hvFdcxrV/57b93ca7dccb76a88c33b0a47e5ccac48d647b8b_96.webp",
         "desc":  "This mod adds laser additions, such as laser stopper, laser tires, and so mutch more"
@@ -281,6 +378,7 @@
         "file":  "mekanism_turrets-2.2.2.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanism-turrets",
         "icon":  "https://cdn.modrinth.com/data/WXVvYlIb/723464fafaad7326135e1a1c1a4157d09e2745ed_96.webp",
         "desc":  "Defend your factory from hostile mobs AND players!"
@@ -292,6 +390,7 @@
         "file":  "mekanism_unleashed-0.3.2.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanism-unleashed",
         "icon":  "https://cdn.modrinth.com/data/IZciqufR/6ac540b55fd038573982166493f118d6a6ca7fc8_96.webp",
         "desc":  "Various tweaks to Mekanism, ex. increased upgrade limits."
@@ -303,6 +402,7 @@
         "file":  "Mekanism-1.21.1-10.7.19.85.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanism",
         "icon":  "https://cdn.modrinth.com/data/Ce6I4WUE/ea185eb1300a64867f89101d4798e71a54ef6bed_96.webp",
         "desc":  "High-tech machinery, powerful energy generation, fancy gadgets and more. Now on Modrinth!"
@@ -314,6 +414,7 @@
         "file":  "MekanismAdditions-1.21.1-10.7.19.85.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanism-additions",
         "icon":  "https://cdn.modrinth.com/data/a6F3uASn/ea185eb1300a64867f89101d4798e71a54ef6bed_96.webp",
         "desc":  "Additions module for Mekanism, contains things that don\u0027t quite fit in the other modules."
@@ -325,6 +426,7 @@
         "file":  "mekanismcovers-1.3-BETA+1.21.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanism-covers",
         "icon":  "https://cdn.modrinth.com/data/E3sGVcD8/b69301b67f7fafad45c2831b978ff80e1552b9e8_96.webp",
         "desc":  "A Mekanism addon that adds a simple way to cover its cables and pipes."
@@ -336,6 +438,7 @@
         "file":  "MekanismGenerators-1.21.1-10.7.19.85.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanism-generators",
         "icon":  "https://cdn.modrinth.com/data/OFVYKsAk/ea185eb1300a64867f89101d4798e71a54ef6bed_96.webp",
         "desc":  "Advanced energy generation for Mekanism."
@@ -347,6 +450,7 @@
         "file":  "MekanismTools-1.21.1-10.7.19.85.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanism-tools",
         "icon":  "https://cdn.modrinth.com/data/tqQpq1lt/ea185eb1300a64867f89101d4798e71a54ef6bed_96.webp",
         "desc":  "Powerful tools and armor for Mekanism."
@@ -358,6 +462,7 @@
         "file":  "mekmm-1.21.1-1.4.2.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mekanismmoremachine",
         "icon":  "https://cdn.modrinth.com/data/qDJXZJTz/6c35f562eaf90210de7c4db5be3d894f1c2f75f4_96.webp",
         "desc":  "Added more machines and factories to Mekanism."
@@ -369,6 +474,7 @@
         "file":  "mezz_config-1.21.1-neoforge-0.7.4-standalone.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mezzconfig",
         "icon":  "https://cdn.modrinth.com/data/7tEfOcA7/afd8afef2372805ff11f89425284129eebf87a1c_96.webp",
         "desc":  "Simple configuration library for Minecraft Mods"
@@ -380,6 +486,7 @@
         "file":  "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
         "serverOnly":  false,
         "clientOnly":  true,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mouse-tweaks",
         "icon":  "https://cdn.modrinth.com/data/aC3cM3Vq/6c0eaa4e60a9c87f4766f222ff63286f09da32c0_96.webp",
         "desc":  "Enhances inventory management by adding various functions to the mouse buttons. "
@@ -391,6 +498,7 @@
         "file":  "mowzies_cataclysm-1.2.2.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mowzies-cataclysm",
         "icon":  "https://cdn.modrinth.com/data/7UsJsd1y/44117b894f31b952bae0217354de6f641db99ce6_96.webp",
         "desc":  "Mowzie\u0027s Cataclysm adds features between Mowzie\u0027s Mobs and Cataclysm to fill in gaps"
@@ -402,6 +510,7 @@
         "file":  "mowziesmobs-1.21.1-1.8.2.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mowzies-mobs",
         "icon":  "https://cdn.modrinth.com/data/BFbX9xcm/9a003725e2cf1cbe4e42807d394b87710b5c3e4d.png",
         "desc":  "Mowzie\u0027s Mobs adds a variety of fictional creatures to Minecraft, priding itself in unique AI, rich atmosphere, and fluid animations. Prove your might against new bosses and enemies and claim their magical abilities as your own."
@@ -413,9 +522,22 @@
         "file":  "MutantMonsters-v21.1.1-1.21.1-NeoForge.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/mutant-monsters",
         "icon":  "https://cdn.modrinth.com/data/derP0ten/56c47fb666da324d4c094465b6544fe970e0e064_96.webp",
         "desc":  "The mutants are back! Face scary creatures and powerful beasts like never before."
+    },
+    {
+        "name":  "Photon Shaders",
+        "slug":  "photon-shader",
+        "version":  "v1.4",
+        "file":  "photon_v1.4.zip",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  true,
+        "url":  "https://modrinth.com/shader/photon-shader",
+        "icon":  "https://cdn.modrinth.com/data/lLqFfGNs/39cb5f12e7dcc68d6cb666f225fcb2b801dd70fb_96.webp",
+        "desc":  "A gameplay-focused shader pack with a semi-realistic style"
     },
     {
         "name":  "Puzzles Lib",
@@ -424,6 +546,7 @@
         "file":  "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/puzzles-lib",
         "icon":  "https://cdn.modrinth.com/data/QAGBst4M/c78216c61f65b6ce82593e4e92e9c358402bb524_96.webp",
         "desc":  "Why is it called Puzzles? That\u0027s the puzzle."
@@ -435,6 +558,7 @@
         "file":  "resourcefulconfig-neoforge-1.21-3.0.11.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/resourceful-config",
         "icon":  "https://cdn.modrinth.com/data/M1953qlQ/cadcab644905f7e9ee92220d29f5c27113eb167b_96.webp",
         "desc":  "Resourceful Config is a mod that allows for developers to make cross-platform configs"
@@ -446,6 +570,7 @@
         "file":  "resourcefullib-neoforge-1.21-3.0.12.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/resourceful-lib",
         "icon":  "https://cdn.modrinth.com/data/G1hIVOrD/52130f41d05162ce6d7d1832a47d3c238d102632_96.webp",
         "desc":  "Resourceful Lib is a modding library that contains valuable utilities and APIs developed by Team Resourceful."
@@ -457,9 +582,34 @@
         "file":  "SimpleDiscordLink-Universal-3.4.5.jar",
         "serverOnly":  true,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/sdlink",
         "icon":  "https://cdn.modrinth.com/data/Sh0YauEf/87fd052adda726a019a13a7ad8b02f070452a5c6_96.webp",
         "desc":  "A simple Minecraft -\u003e Discord Chat Link bot with Whitelisting"
+    },
+    {
+        "name":  "Sodium",
+        "slug":  "sodium",
+        "version":  "mc1.21.1-0.8.15-neoforge",
+        "file":  "sodium-neoforge-0.8.15+mc1.21.1.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/sodium",
+        "icon":  "https://cdn.modrinth.com/data/AANobbMI/295862f4724dc3f78df3447ad6072b2dcd3ef0c9_96.webp",
+        "desc":  "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter."
+    },
+    {
+        "name":  "Solas Shader",
+        "slug":  "solas-shader",
+        "version":  "3.9",
+        "file":  "Solas Shader V3.9.zip",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  true,
+        "url":  "https://modrinth.com/shader/solas-shader",
+        "icon":  "https://cdn.modrinth.com/data/EpQFjzrQ/e3efc6ba7a63f9e1cf473a794d0224a6daf243c7_96.webp",
+        "desc":  "A modern fantasy stylized shaderpack with colored lighting and stunning visuals"
     },
     {
         "name":  "Stack Refill",
@@ -468,6 +618,7 @@
         "file":  "stackrefill-1.21.1-6.2.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/stack-refill",
         "icon":  "https://cdn.modrinth.com/data/mQWkB9ON/629d108902dcfee2378c7ee0e48460ad80a369fa.gif",
         "desc":  "ð Automatically refills the player\u0027s hand when using the final item if a replacement exists."
@@ -479,6 +630,7 @@
         "file":  "The-Hordes-1.21.1-1.6.3g.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/the-hordes",
         "icon":  "https://cdn.modrinth.com/data/O3HDffUR/4dbc1c2bb9c0c58b69178e7896c3ead265b33a0d_96.webp",
         "desc":  "Adds monster hordes invasions and zombie infection."
@@ -490,6 +642,7 @@
         "file":  "villagertradingplus-neoforge-mc1.21.1-1.1.1.jar",
         "serverOnly":  false,
         "clientOnly":  false,
+        "shader":  false,
         "url":  "https://modrinth.com/mod/villagerstradingplus",
         "icon":  "https://cdn.modrinth.com/data/DhOXUfnP/2317e2820a4ecff978b3972814311b2760e38eb8_96.webp",
         "desc":  "Add or replace the trades of any villager, change the currency, gate trades behind conditions and reprice them, all from a datapack."

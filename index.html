@@ -77,6 +77,7 @@
       <li>In Minecraft: <b>Multiplayer → Add Server</b>, enter <code>74.70.110.242</code> and join.</li>
     </ol>
     <div class="note"><b>Updates are automatic.</b> Every time you click Launch, it checks this page's mod list and adds, updates or removes mods to match the server. You never need to download anything again.</div>
+    <div class="note"><b>Want shaders?</b> They come with the modpack but start off. In game: <b>Options → Video Settings → Shader Packs</b>, pick one and hit Apply. If your PC struggles, leave them off.</div>
     <div class="note"><b>Can't join?</b> Ask the owner to add you to the whitelist. If you already had an older Mekanism instance in Prism, use this new one instead, since the old one won't update itself.</div>
   </section>
 
@@ -130,13 +131,13 @@ async function loadMods() {
       fetch('mods.json', { cache: 'no-store' }).then(r => r.json()),
       fetch('pack-version.txt', { cache: 'no-store' }).then(r => r.text()).catch(() => '')
     ]);
-    mods.sort((a, b) => a.name.localeCompare(b.name));
-    document.getElementById('modcount').textContent = mods.length + ' mods';
+    mods.sort((a, b) => (a.shader === true) - (b.shader === true) || a.name.localeCompare(b.name));
+    document.getElementById('modcount').textContent = mods.filter(m => !m.shader).length + ' mods + ' + mods.filter(m => m.shader).length + ' shader packs';
     if (ver.trim()) document.getElementById('packver').textContent = 'pack ' + ver.trim();
     box.innerHTML = mods.map(m => `
       <a class="mod" href="${esc(m.url)}" target="_blank" rel="noopener">
         <img alt="" loading="lazy" src="${esc(m.icon || '')}">
-        <div><b>${esc(m.name)}</b><span>${esc(m.desc)}</span><span class="v">${esc(m.version)}${m.serverOnly ? ' · server only, nothing to install' : ''}</span></div>
+        <div><b>${esc(m.name)}</b><span>${esc(m.desc)}</span><span class="v">${esc(m.version)}${m.shader ? ' · shader pack' : m.serverOnly ? ' · server only, nothing to install' : ''}</span></div>
       </a>`).join('');
   } catch { box.textContent = "Couldn't load the mod list."; }
 }

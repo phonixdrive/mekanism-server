@@ -95,6 +95,11 @@ hash = "6f463a7b4c9742341cae2ea4e7c009f0a907c93f2a53cb203fb81b5a418e870c"
 metafile = true
 
 [[files]]
+file = "mods/iris.pw.toml"
+hash = "6401e0029d388bf54e1ae15799e61547cf82bc47e3f3622a81d7dac4097f4479"
+metafile = true
+
+[[files]]
 file = "mods/jei.pw.toml"
 hash = "3cfb49d24b7319fbfa811fcaaf2da49a674463be4696565f9eabcd960218de42"
 metafile = true
@@ -112,6 +117,11 @@ metafile = true
 [[files]]
 file = "mods/lionfish-api.pw.toml"
 hash = "d14a77163f55f6698ba1ea6b3ca9dbd2e4e74758d797b22aa49382d07eebe9ad"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "6c111cbb647f5b7d14c0a97ec8424529547ed51bb85277ceafacef5af286d79e"
 metafile = true
 
 [[files]]
@@ -210,6 +220,11 @@ hash = "75365c9726f46795ed12a49a31ef8fc3dd069287ca2ae607d6cf6d6ebda90950"
 metafile = true
 
 [[files]]
+file = "mods/sodium.pw.toml"
+hash = "0d6daf29ef618d98262ceff29d0c8729c7ad1c3c5d16006ef3176f63c93dd6e2"
+metafile = true
+
+[[files]]
 file = "mods/stack-refill.pw.toml"
 hash = "ed7b01a53c668bf161e5a7569978b7c1b7337f5ce44721d4c87bd500a3178787"
 metafile = true
@@ -227,4 +242,34 @@ metafile = true
 [[files]]
 file = "mods/villagerstradingplus.pw.toml"
 hash = "72eb82445e6dfb073eae260d892da961870a28cc056c7e5caedbe057aea1ca8a"
+metafile = true
+
+[[files]]
+file = "shaderpacks/bliss-shader.pw.toml"
+hash = "66dbf07a5c062dd2a915cd021e3ca5f2149488888b1a455c27b10ddfcee7a48f"
+metafile = true
+
+[[files]]
+file = "shaderpacks/bsl-shaders.pw.toml"
+hash = "90f68b2509c33acfa64bcdcedcfadf5f533e46be6896e663f7497b916ccdeda2"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "07109d01e27ce8d473fd0634bbf519804d07a734c6510a16ffefa1f0d8075d4c"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-unbound.pw.toml"
+hash = "429fea2e0f3e18b8ee224beb6a59cf54ad02e98b8871f7febf637a5026f6dc74"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon-shader.pw.toml"
+hash = "0cbf38a4bdcc19554e927602b98df50463ba0123e584b6b66f16d6cfc2102db3"
+metafile = true
+
+[[files]]
+file = "shaderpacks/solas-shader.pw.toml"
+hash = "f194ffad0102ba60c103b7bc745ad0146f1295d8ddb70c4f47fb2d05ec0648db"
 metafile = true
