@@ -19,7 +19,7 @@ function Esc($s) { $s -replace '\\', '\\' -replace '"', '\"' }
 if ($PackUrl -eq '' -and (Test-Path "$root\site.json")) { $PackUrl = (Get-Content "$root\site.json" -Raw | ConvertFrom-Json).packUrl }
 
 # fresh mods folder in the pack
-foreach ($d in 'mods', 'shaderpacks') { if (Test-Path "$pack\$d") { Remove-Item "$pack\$d" -Recurse -Force } }
+foreach ($d in 'mods', 'shaderpacks', 'config') { if (Test-Path "$pack\$d") { Remove-Item "$pack\$d" -Recurse -Force } }
 New-Item -ItemType Directory -Force "$pack\mods", "$pack\shaderpacks", "$pack\config" | Out-Null
 
 $mods = @()
@@ -56,6 +56,14 @@ version = "$($v.id)"
 # configs everyone should share
 Copy-Item "$Server\config\mutantmonsters-common.toml" "$pack\config\" -Force
 
+# starting keybinds and settings for players; 'preserve' means a player's own changes are never overwritten
+if (Test-Path "$pack\options.txt") { Remove-Item "$pack\options.txt" }
+$preserve = @()
+if (Test-Path "$Server\client-settings") {
+  Copy-Item "$Server\client-settings\*" $pack -Recurse -Force
+  $preserve = @(Get-ChildItem "$Server\client-settings" -Recurse -File | ForEach-Object { $_.FullName.Substring("$Server\client-settings\".Length) -replace '\\', '/' })
+}
+
 # index.toml
 $idx = "hash-format = `"sha256`"`n"
 $files = Get-ChildItem $pack -Recurse -File | Where-Object { $_.Name -notin 'pack.toml', 'index.toml' } |
@@ -64,6 +72,7 @@ foreach ($f in $files) {
   $rel = $f.FullName.Substring($pack.Length + 1) -replace '\\', '/'
   $idx += "`n[[files]]`nfile = `"$rel`"`nhash = `"$(Get-Sum $f.FullName SHA256)`"`n"
   if ($rel -like '*.pw.toml') { $idx += "metafile = true`n" }
+  if ($rel -in $preserve) { $idx += "preserve = true`n" }
 }
 $oldIdx = if (Test-Path "$pack\index.toml") { [IO.File]::ReadAllText("$pack\index.toml") } else { '' }
 Write-Text "$pack\index.toml" $idx

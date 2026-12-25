@@ -1,5 +1,17 @@
 [
     {
+        "name":  "AppleSkin",
+        "slug":  "appleskin",
+        "version":  "3.0.9+mc1.21",
+        "file":  "appleskin-neoforge-mc1.21-3.0.9.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/appleskin",
+        "icon":  "https://cdn.modrinth.com/data/EsAfCjCV/icon.png",
+        "desc":  "Food/hunger-related HUD improvements"
+    },
+    {
         "name":  "Architectury API",
         "slug":  "architectury-api",
         "version":  "13.0.12+neoforge",
@@ -34,6 +46,18 @@
         "url":  "https://modrinth.com/mod/atlas-lib",
         "icon":  "https://cdn.modrinth.com/data/G6VHtQr4/233a932b9fe7e8563f79bbcbccca48fd446e5124_96.webp",
         "desc":  "A library for shared code between minecraft mods."
+    },
+    {
+        "name":  "BetterF3",
+        "slug":  "betterf3",
+        "version":  "11.0.3",
+        "file":  "BetterF3-11.0.3-NeoForge-1.21.1.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/betterf3",
+        "icon":  "https://cdn.modrinth.com/data/8shC1gFX/icon.png",
+        "desc":  "BetterF3 is a mod that replaces Minecraft\u0027s original debug HUD with a highly customizable, more human-readable HUD."
     },
     {
         "name":  "Bliss Shaders",
@@ -94,6 +118,18 @@
         "url":  "https://modrinth.com/mod/chisel-reborn",
         "icon":  "https://cdn.modrinth.com/data/4KWv7wbN/icon.png",
         "desc":  "Adds lots of blocks that are variations of vanilla blocks"
+    },
+    {
+        "name":  "Cloth Config API",
+        "slug":  "cloth-config",
+        "version":  "15.0.166+neoforge",
+        "file":  "cloth-config-15.0.166-neoforge.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/cloth-config",
+        "icon":  "https://cdn.modrinth.com/data/9s6osm5g/ed8a2316cbb6f4fc5f510e8e13a59a85cbbbff4d_96.webp",
+        "desc":  "Configuration Library for Minecraft Mods"
     },
     {
         "name":  "Collective",
@@ -528,6 +564,18 @@
         "desc":  "The mutants are back! Face scary creatures and powerful beasts like never before."
     },
     {
+        "name":  "Nemo\u0027s Inventory Sorting",
+        "slug":  "nemos-inventory-sorting",
+        "version":  "1.21.1-1.8.2.1",
+        "file":  "nemos-inventory-sorting-NeoForge-1.21.1-1.8.2.1.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/nemos-inventory-sorting",
+        "icon":  "https://cdn.modrinth.com/data/JHgf35QL/003007cfbe48cb6ab67746e103dc6b07a6d4b96e_96.webp",
+        "desc":  "Automatically sort your inventory with just a button!"
+    },
+    {
         "name":  "Photon Shaders",
         "slug":  "photon-shader",
         "version":  "v1.4",
@@ -646,5 +694,29 @@
         "url":  "https://modrinth.com/mod/villagerstradingplus",
         "icon":  "https://cdn.modrinth.com/data/DhOXUfnP/2317e2820a4ecff978b3972814311b2760e38eb8_96.webp",
         "desc":  "Add or replace the trades of any villager, change the currency, gate trades behind conditions and reprice them, all from a datapack."
+    },
+    {
+        "name":  "Xaero\u0027s Minimap",
+        "slug":  "xaeros-minimap",
+        "version":  "neoforge-1.21.1-26.6.0",
+        "file":  "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/xaeros-minimap",
+        "icon":  "https://cdn.modrinth.com/data/1bokaNcj/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
+        "desc":  "Displays a map of the nearby world terrain, players, mobs, entities in the corner of your screen. Lets you create waypoints which help you find the locations you\u0027ve marked."
+    },
+    {
+        "name":  "Xaero\u0027s World Map",
+        "slug":  "xaeros-world-map",
+        "version":  "neoforge-1.21.1-1.47.0",
+        "file":  "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+        "serverOnly":  false,
+        "clientOnly":  true,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/xaeros-world-map",
+        "icon":  "https://cdn.modrinth.com/data/NcUtCpym/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
+        "desc":  "Adds a full screen world map which shows you what you have explored in the world. Works great together with Xaero\u0027s Minimap."
     }
 ]

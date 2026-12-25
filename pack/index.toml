@@ -5,6 +5,91 @@ file = "config/mutantmonsters-common.toml"
 hash = "8b1d70a0e8ee521ca531737eb58668e54a398023e667595a1321b7d5ce6635cd"
 
 [[files]]
+file = "config/xaero/lib/client.cfg"
+hash = "43ed9dbfa5b4d6f0f3d2e8c2ced17ad298164b22c68ff11d415257a39b074336"
+preserve = true
+
+[[files]]
+file = "config/xaero/lib/common.cfg"
+hash = "98f698d96a6d21d830a455b4ad045b70516fa63c298021742d8499e7f0366cd2"
+preserve = true
+
+[[files]]
+file = "config/xaero/lib/profiles/default.cfg"
+hash = "34ae854b17d896d7cb853bdc28c27231a3947e91cb9f0991f372846ee3c2a907"
+preserve = true
+
+[[files]]
+file = "config/xaero/lib/server_profiles/default.cfg"
+hash = "d438aea41ca41e93697e059f523686935c0add482f6abe96b532bbf10c6ed80a"
+preserve = true
+
+[[files]]
+file = "config/xaero/minimap/client.cfg"
+hash = "c0915eff5d1a7905cd1038d646eb9086fd1a29e2f637d53535e4da161de17b9f"
+preserve = true
+
+[[files]]
+file = "config/xaero/minimap/common.cfg"
+hash = "2b49df024c03a369c62a303c72755e7fedeb4f4653ff53a12fd37bd83ccd4ed0"
+preserve = true
+
+[[files]]
+file = "config/xaero/minimap/default_radar_categories_client.json"
+hash = "94fc0e69a1754ef80c54e1f3c9193526c620b0ac646f94a4a0f560bcc58826a8"
+preserve = true
+
+[[files]]
+file = "config/xaero/minimap/default_radar_categories_server.json"
+hash = "a4c652cafa7dea324e5f5cf3b1df46a84e54b6d4f877195857bce55a559c1cfd"
+preserve = true
+
+[[files]]
+file = "config/xaero/minimap/profiles/default.cfg"
+hash = "f1ff62b22cfc97486d00e8bd3367a3207f0a8da235e7b365c5aa2a54e3f8dc25"
+preserve = true
+
+[[files]]
+file = "config/xaero/minimap/profiles/info_display_config/default.cfg.txt"
+hash = "184e654fa1fc8ad09943c97c4e65ab78acb5b3cfca22417a831513d1b6d9bbc6"
+preserve = true
+
+[[files]]
+file = "config/xaero/minimap/server_profiles/default.cfg"
+hash = "d438aea41ca41e93697e059f523686935c0add482f6abe96b532bbf10c6ed80a"
+preserve = true
+
+[[files]]
+file = "config/xaero/world-map/client.cfg"
+hash = "d0f079a8df083f6f60a0e0c1316a25fc841755a91bdcb2f86c66ead8e7d4d13d"
+preserve = true
+
+[[files]]
+file = "config/xaero/world-map/common.cfg"
+hash = "0c229eb0daf85bd09af51f21eeeb99497a3bd50a825d5ab1ca695fb21bf6cf9d"
+preserve = true
+
+[[files]]
+file = "config/xaero/world-map/profiles/default.cfg"
+hash = "5422abf9c83fedef6509144293fad20f588d4bb6ce0cf1af78cbcd2bcd0d2ccf"
+preserve = true
+
+[[files]]
+file = "config/xaero/world-map/server_profiles/default.cfg"
+hash = "d438aea41ca41e93697e059f523686935c0add482f6abe96b532bbf10c6ed80a"
+preserve = true
+
+[[files]]
+file = "config/xaerohud.txt"
+hash = "58c9270f258d0b224bb7d0f7c927544d5fbe5f1b8027c820e1e14ecbf48fb88c"
+preserve = true
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "25b717abf016dcb46ab9f82f3d4c0de9641674ffb037348a0ff8511c80ab396e"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "92e6d0e21096da104f00dcd42d9fc5d4f03cd2f2c6601041d8c62d9e77b87674"
 metafile = true
@@ -20,6 +105,11 @@ hash = "1981b07b07cb1435c3924e2610a35e257793ee563bb372c3d7fc3a78bd048fad"
 metafile = true
 
 [[files]]
+file = "mods/betterf3.pw.toml"
+hash = "300022aa119a176cccc2e0a7685c351176afc43ad18220bfd9680883ce677f56"
+metafile = true
+
+[[files]]
 file = "mods/borninchaos.pw.toml"
 hash = "ebac44125f95a4c6355d47c1db0fda36bd6990fe0563bef7b7975b05b11e8f8b"
 metafile = true
@@ -32,6 +122,11 @@ metafile = true
 [[files]]
 file = "mods/chisel-reborn.pw.toml"
 hash = "39fd31fcf79bcef93892f3ecdc35420de5cc35d16b18cf9f61ab2cdfe72fa888"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "c83da9d4c0c8e025687c0714ac833b26dbc776cb08dcbc30e3d2615e26f307ee"
 metafile = true
 
 [[files]]
@@ -200,6 +295,11 @@ hash = "325e4091ed1bdcc196dc5a0dafe55fbadfbddd9535da56d2878ddda1d28f6ac1"
 metafile = true
 
 [[files]]
+file = "mods/nemos-inventory-sorting.pw.toml"
+hash = "e7009cfd7c2c9e8c4b4f85d58ba47a9d9468b7f50011deee5e261bd0f7e7ecb5"
+metafile = true
+
+[[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "4027d3edaa4a15757fd4acfd962179e539f0efcca2edb797ae8e4976bde36bbe"
 metafile = true
@@ -243,6 +343,21 @@ metafile = true
 file = "mods/villagerstradingplus.pw.toml"
 hash = "72eb82445e6dfb073eae260d892da961870a28cc056c7e5caedbe057aea1ca8a"
 metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap.pw.toml"
+hash = "46dbf14668c8d453687c3a23331c400b9df9a9ae19e86cfe39d01f6f46409c49"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-world-map.pw.toml"
+hash = "03e64717e78cafad1111cb9cc1a11f5a8b383b5fc6430abe7bf060590a8c02d3"
+metafile = true
+
+[[files]]
+file = "options.txt"
+hash = "239bddcb15b665ac23e510ebe5cf5bc6a2bc47b099c72015b870df6201d39fe3"
+preserve = true
 
 [[files]]
 file = "shaderpacks/bliss-shader.pw.toml"

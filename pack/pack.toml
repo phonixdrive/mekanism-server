@@ -1,12 +1,12 @@
 name = "Mekanism + Bosses"
 author = "Server admin"
-version = "2026.12.25.1338"
+version = "2026.12.25.1343"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "86babce8f80e8cf400cebe12328c1da716f046bfc578d0842dcf37dd625870b8"
+hash = "c9133629d0d12147205b220a1945ebbd402f2fd3e28e30b8e51330062d206543"
 
 [versions]
 minecraft = "1.21.1"
