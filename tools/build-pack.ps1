@@ -107,7 +107,7 @@ OverrideMemory=true
 MinMemAlloc=1024
 MaxMemAlloc=6144
 OverrideCommands=true
-PreLaunchCommand="`$INST_JAVA" -jar packwiz-installer-bootstrap.jar $PackUrl
+PreLaunchCommand="\"`$INST_JAVA\" -jar packwiz-installer-bootstrap.jar $PackUrl"
 "@
   [IO.File]::WriteAllText("$tmp\instance.cfg", $cfg, $u8)
   [IO.File]::WriteAllText("$tmp\mmc-pack.json", '{"formatVersion":1,"components":[{"uid":"net.minecraft","version":"1.21.1","important":true},{"uid":"net.neoforged","version":"21.1.268"}]}', $u8)
