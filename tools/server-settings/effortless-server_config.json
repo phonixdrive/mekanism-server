@@ -1,0 +1,21 @@
+{
+  "survivalReach": 6,
+  "survivalMaxBlocksPlaced": 16,
+  "survivalMaxBlocksPerAxis": 16,
+  "survivalMaxMirrorSize": 16,
+  "survivalMaxArrayCount": 16,
+  "survivalMaxArrayOffset": 16,
+  "survivalAllowBreaking": false,
+  "survivalOnlyPlacedBlocks": true,
+  "survivalMaxHardness": -1.0,
+  "survivalRequireTools": false,
+  "survivalUseDurability": false,
+  "showWelcomeMessage": true,
+  "showBuildModeHint": true,
+  "creativeReach": 200,
+  "creativeMaxBlocksPlaced": 50000,
+  "creativeMaxBlocksPerAxis": 1000,
+  "creativeMaxMirrorSize": 256,
+  "creativeMaxArrayCount": 256,
+  "creativeMaxArrayOffset": 256
+}

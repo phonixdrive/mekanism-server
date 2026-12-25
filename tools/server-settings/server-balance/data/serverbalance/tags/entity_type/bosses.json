@@ -1,0 +1,48 @@
+{
+    "values":  [
+                   {
+                       "id":  "minecraft:ender_dragon",
+                       "required":  false
+                   },
+                   {
+                       "id":  "minecraft:wither",
+                       "required":  false
+                   },
+                   {
+                       "id":  "minecraft:warden",
+                       "required":  false
+                   },
+                   {
+                       "id":  "minecraft:elder_guardian",
+                       "required":  false
+                   },
+                   {
+                       "id":  "#c:bosses",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:lord_pumpkinhead",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:lord_pumpkinhead_withouta_horse",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:lord_the_headless",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:lord_pumpkinhead_head",
+                       "required":  false
+                   },
+                   {
+                       "id":  "graveyard:lich",
+                       "required":  false
+                   },
+                   {
+                       "id":  "illagerinvasion:invoker",
+                       "required":  false
+                   }
+               ]
+}

@@ -1,0 +1,13 @@
+name = "Cryonic Config"
+filename = "cryonicconfig-neoforge-1.0.1+mc1.21.11.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/oEhQIkOs/versions/GWTVaZh5/cryonicconfig-neoforge-1.0.1%2Bmc1.21.11.jar"
+hash-format = "sha512"
+hash = "ef880ca9af9116e001f98db386efc051cd663be58700262805bc69c81b56c9d23d628238f73fbea2d1585bb9a4686da12a11d949d6bb43fdf5e7f66a23f63a18"
+
+[update]
+[update.modrinth]
+mod-id = "oEhQIkOs"
+version = "GWTVaZh5"

@@ -1,0 +1,13 @@
+name = "Chisel Reborn"
+filename = "chisel-neoforge-2.0.2+mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/4KWv7wbN/versions/UQI1K0gD/chisel-neoforge-2.0.2%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "af6344fa96396ca7b7f429d9dbad170b3ea35be82fc68fcddabd670c880fe999a77b7ab2f840302b92029f7e0dcc6139c6121784ae1227801b92a9067e18f9bf"
+
+[update]
+[update.modrinth]
+mod-id = "4KWv7wbN"
+version = "UQI1K0gD"

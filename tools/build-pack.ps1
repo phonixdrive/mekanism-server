@@ -12,7 +12,7 @@ $ServerOnly = @('craterlib')
 $root = Split-Path $PSScriptRoot -Parent
 $pack = Join-Path $root 'pack'
 $u8 = New-Object Text.UTF8Encoding($false)
-function Get-Sum($p, $a) { (Get-FileHash $p -Algorithm $a).Hash.ToLower() }
+function Get-Sum($p, $a) { (Get-FileHash -LiteralPath $p -Algorithm $a).Hash.ToLower() }
 function Write-Text($p, $t) { [IO.File]::WriteAllText($p, ($t -replace "`r`n", "`n"), $u8) }
 function Esc($s) { $s -replace '\\', '\\' -replace '"', '\"' }
 
@@ -23,14 +23,16 @@ if (Test-Path "$pack\mods") { Remove-Item "$pack\mods" -Recurse -Force }
 New-Item -ItemType Directory -Force "$pack\mods", "$pack\config" | Out-Null
 
 $mods = @()
-foreach ($j in Get-ChildItem "$Server\mods\*.jar" | Sort-Object Name) {
-  $sha1 = Get-Sum $j.FullName SHA1
+# client-mods\ holds mods only players need (not loaded by the server)
+$jars = @(Get-ChildItem "$Server\mods\*.jar") + @(Get-ChildItem "$Server\client-mods\*.jar" -ErrorAction SilentlyContinue)
+foreach ($j in $jars | Sort-Object Name) {
+  $sha1 = Get-Sum $j.FullName SHA1; $client = $j.Directory.Name -eq 'client-mods'
   $v = Invoke-RestMethod "https://api.modrinth.com/v2/version_file/$sha1"
   $f = $v.files | Where-Object { $_.hashes.sha1 -eq $sha1 } | Select-Object -First 1
   if (-not $f) { throw "Not on Modrinth: $($j.Name)" }
   $p = Invoke-RestMethod "https://api.modrinth.com/v2/project/$($v.project_id)"
   # server-only mods (and their libraries) are never sent to players' Prism
-  $side = if ($p.client_side -eq 'unsupported' -or $p.slug -in $ServerOnly) { 'server' } else { 'both' }
+  $side = if ($client) { 'client' } elseif ($p.client_side -eq 'unsupported' -or $p.slug -in $ServerOnly) { 'server' } else { 'both' }
   $toml = @"
 name = "$(Esc $p.title)"
 filename = "$(Esc $j.Name)"
@@ -47,7 +49,7 @@ mod-id = "$($v.project_id)"
 version = "$($v.id)"
 "@
   Write-Text "$pack\mods\$($p.slug).pw.toml" $toml
-  $mods += [ordered]@{ name = $p.title; slug = $p.slug; version = $v.version_number; file = $j.Name; serverOnly = ($side -eq 'server')
+  $mods += [ordered]@{ name = $p.title; slug = $p.slug; version = $v.version_number; file = $j.Name; serverOnly = ($side -eq 'server'); clientOnly = $client
     url = "https://modrinth.com/mod/$($p.slug)"; icon = $p.icon_url; desc = $p.description }
 }
 

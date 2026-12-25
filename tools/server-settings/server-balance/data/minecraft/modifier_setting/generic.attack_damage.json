@@ -1,0 +1,27 @@
+{
+    "attributeType":  "minecraft:generic.attack_damage",
+    "conditions":  {
+                       "entity_filter":  {
+                                             "type":  "all_of",
+                                             "filters":  [
+                                                             {
+                                                                 "type":  "entity_type",
+                                                                 "types":  [
+                                                                               "minecraft:creeper"
+                                                                           ],
+                                                                 "whitelist":  false
+                                                             },
+                                                             {
+                                                                 "type":  "entity_tag",
+                                                                 "tag":  "serverbalance:bosses",
+                                                                 "whitelist":  false
+                                                             }
+                                                         ]
+                                         }
+                   },
+    "enable":  true,
+    "modifier":  {
+                     "operation":  "add_multiplied_total",
+                     "value":  0.5
+                 }
+}

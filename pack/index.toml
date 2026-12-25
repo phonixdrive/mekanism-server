@@ -5,8 +5,53 @@ file = "config/mutantmonsters-common.toml"
 hash = "8b1d70a0e8ee521ca531737eb58668e54a398023e667595a1321b7d5ce6635cd"
 
 [[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "92e6d0e21096da104f00dcd42d9fc5d4f03cd2f2c6601041d8c62d9e77b87674"
+metafile = true
+
+[[files]]
+file = "mods/athena-ctm.pw.toml"
+hash = "74a622d2afe25fc6f8daca6bd22c91d8fa0764f9d8a7cfa19869e9d5921911b6"
+metafile = true
+
+[[files]]
+file = "mods/atlas-lib.pw.toml"
+hash = "1981b07b07cb1435c3924e2610a35e257793ee563bb372c3d7fc3a78bd048fad"
+metafile = true
+
+[[files]]
+file = "mods/borninchaos.pw.toml"
+hash = "ebac44125f95a4c6355d47c1db0fda36bd6990fe0563bef7b7975b05b11e8f8b"
+metafile = true
+
+[[files]]
+file = "mods/champions-unofficial.pw.toml"
+hash = "7fc42c066b647030a641ca04fb0898a538eb00348542d5a7435c1b096f1bde71"
+metafile = true
+
+[[files]]
+file = "mods/chisel-reborn.pw.toml"
+hash = "39fd31fcf79bcef93892f3ecdc35420de5cc35d16b18cf9f61ab2cdfe72fa888"
+metafile = true
+
+[[files]]
+file = "mods/collective.pw.toml"
+hash = "f0849c4f691296e8b4b1edd50fb4851f37ee3b8eac525dda4f354d9742db75cb"
+metafile = true
+
+[[files]]
 file = "mods/craterlib.pw.toml"
 hash = "6668227c925340df174c6b7d94125b0e35f935bf3645e54c6e5a354cb79338f1"
+metafile = true
+
+[[files]]
+file = "mods/creeper-overhaul.pw.toml"
+hash = "083cf4d5faa56b450feaeea91ea4be2b3156494052d30baea860f6fbf3244535"
+metafile = true
+
+[[files]]
+file = "mods/cryonicconfig.pw.toml"
+hash = "42c71a62e85ec0ed07d149692aee03076caf1d6fb4eaa25abfe83ada0cc86043"
 metafile = true
 
 [[files]]
@@ -15,8 +60,38 @@ hash = "de4a8dcb3e5a6a595e891126561dbbead801efead40458827ac55e67bef546b6"
 metafile = true
 
 [[files]]
+file = "mods/easy-shulker-boxes.pw.toml"
+hash = "3defc32aa31b11e10620e4c591a5c0eb6a4ca6c81a5dfa9d1668f4a2772e880e"
+metafile = true
+
+[[files]]
+file = "mods/effortless-building.pw.toml"
+hash = "7a0af103f60018aff97ff4987933484c2654e3c15cc7b69a7099cb0aeed08fa1"
+metafile = true
+
+[[files]]
+file = "mods/enderman-overhaul.pw.toml"
+hash = "9c337573c2b064c10c3210d7d8e989854d5fe7ddc649fcbba6f527666bc9e606"
+metafile = true
+
+[[files]]
+file = "mods/factory-blocks.pw.toml"
+hash = "51bca99b490652646bdaafb0600ea21e43751a695270541587906fc6e5591a49"
+metafile = true
+
+[[files]]
+file = "mods/framedblocks.pw.toml"
+hash = "cab86c4de5f7f79c71ab0e8334e4862c2984f8333a7780fc6b7e0d0b5c449331"
+metafile = true
+
+[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "22f2fc21400406970452e2afb0897e535ccd5edb5369ec21a757bd00944b5c58"
+metafile = true
+
+[[files]]
+file = "mods/illager-invasion.pw.toml"
+hash = "6f463a7b4c9742341cae2ea4e7c009f0a907c93f2a53cb203fb81b5a418e870c"
 metafile = true
 
 [[files]]
@@ -40,6 +115,11 @@ hash = "d14a77163f55f6698ba1ea6b3ca9dbd2e4e74758d797b22aa49382d07eebe9ad"
 metafile = true
 
 [[files]]
+file = "mods/measurements.pw.toml"
+hash = "f8755755e934dd1fddb801ed12e95ded3e04078ba02ca4873c24427702534c60"
+metafile = true
+
+[[files]]
 file = "mods/mekanism.pw.toml"
 hash = "8eecc6c8cdac9e63c4008153a820b18f748b033561511d6e635cafc7a6ef9c1a"
 metafile = true
@@ -47,6 +127,11 @@ metafile = true
 [[files]]
 file = "mods/mekanism-additions.pw.toml"
 hash = "89c8c800f4fe44075a7e9423b6ac9611dd9df927ed58b709433d1fac056d4a11"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-covers.pw.toml"
+hash = "e21696e5773b96aecd81a8988f1de712e4e4edb76a2144c0570f2fa4b9ceacff"
 metafile = true
 
 [[files]]
@@ -70,6 +155,11 @@ hash = "39fef5ebc89ab7a112a7bfa7fe097f18234a8cf2566dc6c2bb0e9b32fe9c1b99"
 metafile = true
 
 [[files]]
+file = "mods/mekanism-turrets.pw.toml"
+hash = "130794c4baa102df402f35d51b7763176e1f8c658aa0ee226d3a4aef5ae0e1d3"
+metafile = true
+
+[[files]]
 file = "mods/mekanism-unleashed.pw.toml"
 hash = "472a1361f1824573908f632c7941b8ba42ee8df1f99fca6e74b66ad2214fd3cf"
 metafile = true
@@ -77,6 +167,11 @@ metafile = true
 [[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "3afae451e71f8352345f687daf96fe81037b4530b386f9b11768b392a904746b"
+metafile = true
+
+[[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "a62caa3aea1b80ada2703bd8f1fd2a6ac0019e46c900e464ec3e18d21fc5f8d9"
 metafile = true
 
 [[files]]
@@ -100,6 +195,36 @@ hash = "4027d3edaa4a15757fd4acfd962179e539f0efcca2edb797ae8e4976bde36bbe"
 metafile = true
 
 [[files]]
+file = "mods/resourceful-config.pw.toml"
+hash = "3ae7d94da5457cf2d89cbd95297b403e90742afdfe2838b20edaa57c44b4143a"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-lib.pw.toml"
+hash = "0af32cf58d052a1963e4377e942518af068080d88a77fdcdf56b8f831c16f92d"
+metafile = true
+
+[[files]]
 file = "mods/sdlink.pw.toml"
 hash = "75365c9726f46795ed12a49a31ef8fc3dd069287ca2ae607d6cf6d6ebda90950"
+metafile = true
+
+[[files]]
+file = "mods/stack-refill.pw.toml"
+hash = "ed7b01a53c668bf161e5a7569978b7c1b7337f5ce44721d4c87bd500a3178787"
+metafile = true
+
+[[files]]
+file = "mods/the-graveyard-fabric.pw.toml"
+hash = "3b95893756eab7fd1acc0bc44e41a208bd708bbfb45094b8d4acc9e327828b56"
+metafile = true
+
+[[files]]
+file = "mods/the-hordes.pw.toml"
+hash = "6be98570d30d72fc9e0ffa2c0deb5258519122ca64e8df973a1a9864f21bda5c"
+metafile = true
+
+[[files]]
+file = "mods/villagerstradingplus.pw.toml"
+hash = "72eb82445e6dfb073eae260d892da961870a28cc056c7e5caedbe057aea1ca8a"
 metafile = true
