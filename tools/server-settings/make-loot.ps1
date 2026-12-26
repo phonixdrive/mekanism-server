@@ -1,8 +1,10 @@
 # Rebuilds the trimmed loot tables in server-balance\ from the mods on the server.
 # Rerun after updating a mob mod, then run apply-settings.ps1.
-#   junk items       -> removed (a small part of that chance becomes Mekanism materials)
-#   crafting items   -> kept, but dropped about a third as often
-#   bosses, Cataclysm, and all gear -> not touched
+# Rule: once you have a MekaSuit, is the item still worth picking up?
+#   weaker armor, weapons and anything that only crafts them -> removed
+#   ritual leftovers, novelty food, decorations               -> removed
+#   boss summoning items, boss trophies, charms, totems       -> kept
+# Part of every removed drop becomes Mekanism materials (all of it on bosses).
 param([string]$Server = 'C:\Users\19086\Desktop\all minecraft servers\Mekanism 1.21.1')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -25,23 +27,48 @@ $junk = @(
   'diorite','andesite','granite','gravel','cobbled_deepslate','calcite','dripstone_block','moss_block','lily_pad','small_dripleaf','big_dripleaf',
   'flowering_azalea_leaves','azalea_leaves','glow_lichen','melon_seeds','pumpkin_seeds','beetroot_seeds','wheat_seeds','feather','paper',
   'mushroom_stew','rabbit_hide' | ForEach-Object { 'minecraft:' + $_ })
-$less = @('corpse_maggot','rotten_fish','gnawed_bones','spiny_shell','monster_flesh','holiday_candy','intoxicating_decoction','stimulating_decoction',
-  'marigolds','river_mint','flaming_evil_pumpkin','shattered_skull','cultivated_pumpkin','monster_skin' | ForEach-Object { $B + $_ }) + 'graveyard:corruption'
+# gear crafting parts, weaker gear and ritual items: a MekaSuit and Meka-Tool beat all of it
+$junk += 'pieceofdarkmetal','pileof_dark_metal','seedof_chaos','dark_upgrade','dark_rod','shattered_skull','spiritual_dust','ethereal_spirit',
+  'orbofthe_summoner','fire_dust','corpse_maggot','rotten_fish','gnawed_bones','spiny_shell','monster_flesh','holiday_candy','magical_holiday_candy',
+  'bagof_candy','intoxicating_decoction','stimulating_decoction','transmuting_elixir','marigolds','river_mint','cultivated_pumpkin','permafrost_shard',
+  'nightmare_claw','nightmare_stalker_skull','spider_mandible','fangofthe_hound_leader','krampus_horn','smoldering_scorched_log','anluka_doors',
+  'dark_ritual_dagger','nightmare_scythe','great_reaper_axe','skullbreaker_hammer','intoxicating_dagger','staff_of_magic_arrows','wood_splitter_axe',
+  'damned_demomans_hat_helmet','missionary_hat_helmet','spiritual_guide_sombrero_helmet' | ForEach-Object { $B + $_ }
+$junk += 'graveyard:corruption','graveyard:dark_iron_ingot','graveyard:dark_iron_block','graveyard:vase_block',
+  'illagerinvasion:platinum_chunk','illagerinvasion:unusual_dust','illagerinvasion:illusionary_dust','illagerinvasion:lost_candle',
+  'mowziesmobs:naga_fang','mowziesmobs:glowing_jelly','mowziesmobs:foliaath_seed','endermanoverhaul:enderman_tooth',
+  'cataclysm:ancient_metal_ingot','cataclysm:ancient_metal_nugget','cataclysm:ancient_metal_block','cataclysm:koboleton_bone','cataclysm:void_jaw',
+  'cataclysm:sturdy_boots','cataclysm:black_steel_sword','cataclysm:black_steel_axe','cataclysm:black_steel_shovel',
+  'minecraft:leather_horse_armor','minecraft:iron_horse_armor','minecraft:golden_horse_armor','minecraft:diamond_horse_armor'
+$junk += 'limb','pelvis','rib','shoulder_pad','skull' | ForEach-Object { "mutantmonsters:mutant_skeleton_$_" }
+# only junk in some places: black steel stays in chests (boss weapons need it), Geomancer armor stays on its boss
+$junkMob = 'cataclysm:black_steel_nugget','cataclysm:black_steel_ingot'
+$junkChest = 'beads','robe','belt','sandals' | ForEach-Object { "mowziesmobs:geomancer_$_" }
+# summons Sir Pumpkinhead, so it stays, just less often
+$less = 'smoldering_infernal_ember','flaming_evil_pumpkin' | ForEach-Object { $B + $_ }
+# same thing under a modded name -> the normal item
+$swap = @{ 'born_in_chaos_v1:monster_skin' = 'minecraft:leather'; 'born_in_chaos_v1:phantom_powder' = 'minecraft:gunpowder' }
 # seven kinds of novelty pearl that never stack together -> the normal one
 $pearls = 'bubble','corrupted','crimson','icy','soul','summoner','warped','ancient' | ForEach-Object { "endermanoverhaul:${_}_pearl" }
-$skip = 'lord_pumpkinhead|/pumpkinhead|/krampus\.|missionary_raider|missioner|lifestealer|glutton_fish|supreme_|dire_hound_leader|nightmare_stalker|/lich|/candle_loot|/flower_loot'
-$jars = 'born_in_chaos*','CreeperOverhaul*','endermanoverhaul*','graveyard*','IllagerInvasion*','mowziesmobs*'
+$skip = '/lich|/candle_loot|/flower_loot'
+# removed drops on these always become the better materials table; mutant skeleton parts always give normal materials
+$boss = 'lord_pumpkinhead|/pumpkinhead|/krampus\.|missionary_raider|missioner|lifestealer|glutton_fish|supreme_|dire_hound_leader|nightmare_stalker|fallen_chaos_knight|wadjet|kobolediator|aptrgangr|ancient_remnant'
+$jars = 'born_in_chaos*','CreeperOverhaul*','endermanoverhaul*','graveyard*','IllagerInvasion*','mowziesmobs*','L_Ender*','MutantMonsters*'
 
 function Set-Prop($o, $n, $v) { if ($o.PSObject.Properties[$n]) { $o.$n = $v } else { $o | Add-Member -NotePropertyName $n -NotePropertyValue $v } }
 
 # clean out the previous run
-foreach ($ns in 'born_in_chaos_v1','creeperoverhaul','endermanoverhaul','graveyard','illagerinvasion','mowziesmobs','minecraft','serverbalance') {
+foreach ($ns in 'born_in_chaos_v1','creeperoverhaul','endermanoverhaul','graveyard','illagerinvasion','mowziesmobs','cataclysm','mutantmonsters','minecraft','serverbalance') {
   if (Test-Path "$out\$ns\loot_table") { Remove-Item "$out\$ns\loot_table" -Recurse -Force }
 }
 New-Item -ItemType Directory -Force "$out\serverbalance\loot_table" | Out-Null
 $mek = 'mekanism:raw_osmium','mekanism:raw_tin','mekanism:raw_lead','mekanism:fluorite_gem','minecraft:redstone' | ForEach-Object {
   '{"type":"minecraft:item","name":"' + $_ + '","functions":[{"function":"minecraft:set_count","count":{"min":1,"max":2}}]}' }
 [IO.File]::WriteAllText("$out\serverbalance\loot_table\materials.json", '{"type":"minecraft:generic","pools":[{"rolls":1,"entries":[' + ($mek -join ',') + ']}]}', $u8)
+
+$best = @{ 'mekanism:ingot_osmium' = '3,6'; 'mekanism:ingot_steel' = '3,6'; 'mekanism:fluorite_gem' = '3,6'; 'minecraft:redstone' = '6,12'; 'minecraft:diamond' = '1,2' }.GetEnumerator() | ForEach-Object {
+  $lo, $hi = $_.Value -split ','; '{"type":"minecraft:item","name":"' + $_.Key + '","functions":[{"function":"minecraft:set_count","count":{"min":' + $lo + ',"max":' + $hi + '}}]}' }
+[IO.File]::WriteAllText("$out\serverbalance\loot_table\boss_materials.json", '{"type":"minecraft:generic","pools":[{"rolls":1,"entries":[' + ($best -join ',') + ']}]}', $u8)
 
 $n = 0; $gone = 0; $cut = 0
 foreach ($jar in Get-ChildItem "$Server\mods\*.jar" | Where-Object { $f = $_.Name; $jars | Where-Object { $f -like $_ } }) {
@@ -57,16 +84,20 @@ foreach ($jar in Get-ChildItem "$Server\mods\*.jar" | Where-Object { $f = $_.Nam
       foreach ($x in $p.entries) {
         $id = if ($x.name) { $x.name } else { $x.value }
         $w = if ($x.weight) { [int]$x.weight } else { 1 }
-        if ($id -in $junk) {
+        if ($id -in $junk -or ($mob -and $id -in $junkMob) -or (-not $mob -and $id -in $junkChest)) {
           $changed = $true; $gone++
-          $part = if ($mob) { 3 } else { 6 }
-          $new += [pscustomobject]@{ type = 'minecraft:empty'; weight = $w * (20 - $part) }
-          $new += [pscustomobject]@{ type = 'minecraft:loot_table'; value = 'serverbalance:materials'; weight = $w * $part }
+          $isBoss = $e.FullName -match $boss
+          $part = if ($isBoss -or $e.FullName -match 'mutant_skeleton/') { 20 } elseif ($mob) { 3 } else { 6 }
+          if ($part -lt 20) { $new += [pscustomobject]@{ type = 'minecraft:empty'; weight = $w * (20 - $part) } }
+          $m = [pscustomobject]@{ type = 'minecraft:loot_table'; value = $(if ($isBoss) { 'serverbalance:boss_materials' } else { 'serverbalance:materials' }); weight = $w * $part }
+          if ($x.conditions) { Set-Prop $m 'conditions' @($x.conditions) }
+          $new += $m
         } elseif ($id -in $less) {
           $changed = $true; $cut++
           $new += [pscustomobject]@{ type = 'minecraft:empty'; weight = $w * 13 }
           Set-Prop $x 'weight' ($w * 7); $new += $x
         } else {
+          if ($id -and $swap[$id]) { $changed = $true; $x.name = $swap[$id] }
           if ($id -in $pearls) { $changed = $true; $x.name = 'minecraft:ender_pearl' }
           Set-Prop $x 'weight' ($w * 20); $new += $x
         }

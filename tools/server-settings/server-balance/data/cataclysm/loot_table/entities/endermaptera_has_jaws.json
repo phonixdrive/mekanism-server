@@ -1,0 +1,1 @@
+{"pools":[{"name":"endermaptera","rolls":{"min":1,"max":2},"entries":[{"type":"minecraft:empty","weight":17},{"type":"minecraft:loot_table","value":"serverbalance:materials","weight":3}]}]}
