@@ -235,11 +235,6 @@ hash = "89c8c800f4fe44075a7e9423b6ac9611dd9df927ed58b709433d1fac056d4a11"
 metafile = true
 
 [[files]]
-file = "mods/mekanism-covers.pw.toml"
-hash = "e21696e5773b96aecd81a8988f1de712e4e4edb76a2144c0570f2fa4b9ceacff"
-metafile = true
-
-[[files]]
 file = "mods/mekanism-generators.pw.toml"
 hash = "2d34e87816208b6c1a0e951c38e48569aaf141df7c9c3dfc3d79b3802f92337d"
 metafile = true

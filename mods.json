@@ -456,18 +456,6 @@
         "desc":  "Additions module for Mekanism, contains things that don\u0027t quite fit in the other modules."
     },
     {
-        "name":  "Mekanism Covers",
-        "slug":  "mekanism-covers",
-        "version":  "1.3-BETA+1.21",
-        "file":  "mekanismcovers-1.3-BETA+1.21.jar",
-        "serverOnly":  false,
-        "clientOnly":  false,
-        "shader":  false,
-        "url":  "https://modrinth.com/mod/mekanism-covers",
-        "icon":  "https://cdn.modrinth.com/data/E3sGVcD8/b69301b67f7fafad45c2831b978ff80e1552b9e8_96.webp",
-        "desc":  "A Mekanism addon that adds a simple way to cover its cables and pipes."
-    },
-    {
         "name":  "Mekanism Generators",
         "slug":  "mekanism-generators",
         "version":  "10.7.19.85",
