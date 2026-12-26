@@ -26,6 +26,8 @@ Set-Key "$Server\config\hordes-common.toml" @{
 Set-Key "$Server\config\champions-server.toml" @{ spawnChance = '0.04' }
 Set-Key "$Server\config\creeperoverhaul.jsonc" @{ destroyBlocks = 'false' }
 Set-Key "$Server\server.properties" @{ difficulty = 'hard' }
+# automatic world backups: every 2 hours of play, newest 10 kept, 12 GB at most (Simple Backups)
+Copy-Item "$PSScriptRoot\simplebackups-common.toml" "$Server\config\" -Force
 
 New-Item -ItemType Directory -Force "$Server\world\effortlessbuilding", "$Server\world\datapacks" | Out-Null
 Copy-Item "$PSScriptRoot\effortless-server_config.json" "$Server\world\effortlessbuilding\server_config.json" -Force

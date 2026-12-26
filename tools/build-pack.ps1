@@ -7,7 +7,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
 # only the server needs these (Modrinth marks them optional on clients)
-$ServerOnly = @('craterlib', 'ferrite-core', 'clumps')
+$ServerOnly = @('craterlib', 'ferrite-core', 'clumps', 'chunky', 'spark', 'simple-backups')
 [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
 $root = Split-Path $PSScriptRoot -Parent
 $pack = Join-Path $root 'pack'

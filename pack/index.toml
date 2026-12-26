@@ -125,6 +125,11 @@ hash = "39fd31fcf79bcef93892f3ecdc35420de5cc35d16b18cf9f61ab2cdfe72fa888"
 metafile = true
 
 [[files]]
+file = "mods/chunky.pw.toml"
+hash = "0738ddb18e02777f4956b338604c165fd10351d5ca2abb32b8f67a046c9b7eff"
+metafile = true
+
+[[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "c83da9d4c0c8e025687c0714ac833b26dbc776cb08dcbc30e3d2615e26f307ee"
 metafile = true
@@ -330,8 +335,18 @@ hash = "75365c9726f46795ed12a49a31ef8fc3dd069287ca2ae607d6cf6d6ebda90950"
 metafile = true
 
 [[files]]
+file = "mods/simple-backups.pw.toml"
+hash = "3bdfc17ccb42afbb6bc7beb7e30cc14b659419d12dcf0c2080eae4de78f91206"
+metafile = true
+
+[[files]]
 file = "mods/sodium.pw.toml"
 hash = "0d6daf29ef618d98262ceff29d0c8729c7ad1c3c5d16006ef3176f63c93dd6e2"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "673c1415cb108ae7ece5ba80cde6c1b4aa0ca86cef4091fb901c7fe1098f29e7"
 metafile = true
 
 [[files]]

@@ -120,6 +120,18 @@
         "desc":  "Adds lots of blocks that are variations of vanilla blocks"
     },
     {
+        "name":  "Chunky",
+        "slug":  "chunky",
+        "version":  "1.4.23",
+        "file":  "Chunky-NeoForge-1.4.23.jar",
+        "serverOnly":  true,
+        "clientOnly":  false,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/chunky",
+        "icon":  "https://cdn.modrinth.com/data/fALzjamp/e1954413665e57b7bae1feef44eda530270c7d47_96.webp",
+        "desc":  "Pre-generates chunks, quickly and efficiently"
+    },
+    {
         "name":  "Cloth Config API",
         "slug":  "cloth-config",
         "version":  "15.0.166+neoforge",
@@ -648,6 +660,18 @@
         "desc":  "Resourceful Lib is a modding library that contains valuable utilities and APIs developed by Team Resourceful."
     },
     {
+        "name":  "Simple Backups",
+        "slug":  "simple-backups",
+        "version":  "1.21-4.0.30",
+        "file":  "SimpleBackups-1.21-4.0.30.jar",
+        "serverOnly":  true,
+        "clientOnly":  false,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/simple-backups",
+        "icon":  "https://cdn.modrinth.com/data/fzSKSXVK/d50c9ce03f47f141941339cf4d54f8cb6d81b6cf_96.webp",
+        "desc":  "A simple mod to create scheduled backups"
+    },
+    {
         "name":  "Simple Discord Link",
         "slug":  "sdlink",
         "version":  "3.4.5",
@@ -682,6 +706,18 @@
         "url":  "https://modrinth.com/shader/solas-shader",
         "icon":  "https://cdn.modrinth.com/data/EpQFjzrQ/e3efc6ba7a63f9e1cf473a794d0224a6daf243c7_96.webp",
         "desc":  "A modern fantasy stylized shaderpack with colored lighting and stunning visuals"
+    },
+    {
+        "name":  "spark",
+        "slug":  "spark",
+        "version":  "1.10.124-neoforge",
+        "file":  "spark-1.10.124-neoforge.jar",
+        "serverOnly":  true,
+        "clientOnly":  false,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/spark",
+        "icon":  "https://cdn.modrinth.com/data/l6YH9Als/61a777dd08a8447ac93e8b6372e6d27d48cd1e1a_96.webp",
+        "desc":  "spark is a performance profiler for Minecraft clients, servers and proxies."
     },
     {
         "name":  "Stack Refill",
