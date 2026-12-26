@@ -5,6 +5,8 @@
 #   ritual leftovers, novelty food, decorations               -> removed
 #   boss summoning items, boss trophies, charms, totems       -> kept
 # Part of every removed drop becomes Mekanism materials (all of it on bosses).
+# Bosses also drop machine parts by difficulty ($tiers below): reactor and turbine parts, energy cubes, generators, turrets.
+#   never anything a MekaSuit is crafted from (polonium, antimatter, HDPE, modules, ultimate circuits, induction cells, netherite)
 param([string]$Server = 'C:\Users\19086\Desktop\all minecraft servers\Mekanism 1.21.1')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -66,20 +68,51 @@ $mek = 'mekanism:raw_osmium','mekanism:raw_tin','mekanism:raw_lead','mekanism:fl
   '{"type":"minecraft:item","name":"' + $_ + '","functions":[{"function":"minecraft:set_count","count":{"min":1,"max":2}}]}' }
 [IO.File]::WriteAllText("$out\serverbalance\loot_table\materials.json", '{"type":"minecraft:generic","pools":[{"rolls":1,"entries":[' + ($mek -join ',') + ']}]}', $u8)
 
-$best = @{ 'mekanism:ingot_osmium' = '3,6'; 'mekanism:ingot_steel' = '3,6'; 'mekanism:fluorite_gem' = '3,6'; 'minecraft:redstone' = '6,12'; 'minecraft:diamond' = '1,2' }.GetEnumerator() | ForEach-Object {
+$best = @{ 'mekanism:alloy_infused' = '4,8'; 'mekanism:alloy_reinforced' = '1,3'; 'mekanism:advanced_control_circuit' = '2,4'; 'mekanism:energy_tablet' = '1,3'; 'mekanism:fluorite_gem' = '3,6' }.GetEnumerator() | ForEach-Object {
   $lo, $hi = $_.Value -split ','; '{"type":"minecraft:item","name":"' + $_.Key + '","functions":[{"function":"minecraft:set_count","count":{"min":' + $lo + ',"max":' + $hi + '}}]}' }
 [IO.File]::WriteAllText("$out\serverbalance\loot_table\boss_materials.json", '{"type":"minecraft:generic","pools":[{"rolls":1,"entries":[' + ($best -join ',') + ']}]}', $u8)
 
-$n = 0; $gone = 0; $cut = 0
+# boss rewards: item = weight, min, max
+$G = 'mekanismgenerators:'; $M = 'mekanism:'
+$kits = @{
+  boss_small = @{
+    "${G}fission_reactor_casing" = 4,2,4; "${G}turbine_casing" = 4,2,4; "${M}advanced_energy_cube" = 3,1,1; "${M}elite_control_circuit" = 3,1,2
+    "${M}alloy_reinforced" = 3,2,4; "${G}wind_generator" = 2,1,1; "${M}energy_tablet" = 2,3,6 }
+  boss_medium = @{
+    "${M}elite_energy_cube" = 4,1,1; "${G}fission_reactor_casing" = 4,4,8; "${G}fission_fuel_assembly" = 3,1,2; "${G}turbine_blade" = 3,2,4
+    "${G}turbine_vent" = 2,2,4; "${G}advanced_solar_generator" = 2,1,1; "${G}gas_burning_generator" = 2,1,1; "${M}elite_tier_installer" = 2,1,1
+    'mekanism_turrets:elite_laser_turret' = 2,1,1 }
+  boss_big = @{
+    "${M}ultimate_energy_cube" = 4,1,1; 'mekanism_turrets:ultimate_laser_turret' = 3,1,1; "${G}control_rod_assembly" = 3,1,2
+    "${G}fission_reactor_port" = 2,1,2; "${G}electromagnetic_coil" = 2,1,2; "${G}saturating_condenser" = 2,1,2; "${G}gas_burning_generator" = 2,2,4
+    "${M}ultimate_tier_installer" = 2,1,1; "${G}rotational_complex" = 1,1,1; "${M}quantum_entangloporter" = 1,1,1; "${M}digital_miner" = 1,1,1 }
+}
+foreach ($k in $kits.Keys) {
+  $e = $kits[$k].GetEnumerator() | Sort-Object Name | ForEach-Object {
+    '{"type":"minecraft:item","weight":' + $_.Value[0] + ',"name":"' + $_.Key + '","functions":[{"function":"minecraft:set_count","count":{"min":' + $_.Value[1] + ',"max":' + $_.Value[2] + '}}]}' }
+  [IO.File]::WriteAllText("$out\serverbalance\loot_table\$k.json", '{"type":"minecraft:generic","pools":[{"rolls":1,"entries":[' + ($e -join ',') + ']}]}', $u8)
+}
+# which boss gives which kits
+$tiers = @(
+  @{ mobs = 'mutant_(enderman|skeleton|zombie)|dire_hound_leader|nightmare_stalker|supreme_bonescaller_stage_2|ignited_revenant|coral_golem|coralssus'; kits = @('boss_small') }
+  @{ mobs = 'ender_golem|the_prowler|amethyst_crab|kobolediator|wadjet|aptrgangr|clawdian|ferrous_wroughtnaut|sculptor|umvuthi|lifestealer_true_form|missioner|missionary_raider|invoker'; kits = @('boss_medium') }
+  @{ mobs = 'frostmaw|krampus|ender_guardian|netherite_monstrosity|the_harbinger|ancient_remnant|the_leviathan|scylla'; kits = 'boss_big', 'boss_medium' }
+  @{ mobs = 'ignis|maledictus|lord_pumpkinhead_head|lich'; kits = 'boss_big', 'boss_big', 'boss_medium' }
+)
+
+$n = 0; $gone = 0; $cut = 0; $rewarded = @()
 foreach ($jar in Get-ChildItem "$Server\mods\*.jar" | Where-Object { $f = $_.Name; $jars | Where-Object { $f -like $_ } }) {
   $z = [IO.Compression.ZipFile]::OpenRead($jar.FullName)
   foreach ($e in $z.Entries) {
-    if ($e.FullName -notmatch '^data/([^/]+)/loot_table/(entities|chests)/.*\.json$' -or $e.FullName -match $skip) { continue }
+    if ($e.FullName -notmatch '^data/([^/]+)/loot_table/(entities|chests)/.*\.json$' ) { continue }
+    $tier = $null; if ($matches[2] -eq 'entities') { $who = $e.Name -replace '\.json$', ''; $tier = $tiers | Where-Object { $who -match "^($($_.mobs))$" } | Select-Object -First 1 }
+    if ($e.FullName -match $skip -and -not $tier) { continue }
+    $null = $e.FullName -match '^data/([^/]+)/loot_table/(entities|chests)/'
     $mob = $matches[2] -eq 'entities'
     $r = New-Object IO.StreamReader($e.Open()); $t = $r.ReadToEnd() | ConvertFrom-Json; $r.Close()
-    if (-not $t.pools) { continue }
+    if (-not $t.pools -and -not $tier) { continue }
     $changed = $false
-    foreach ($p in $t.pools) {
+    foreach ($p in @($t.pools | Where-Object { $_ -and $e.FullName -notmatch $skip })) {
       $new = @()
       foreach ($x in $p.entries) {
         $id = if ($x.name) { $x.name } else { $x.value }
@@ -104,6 +137,10 @@ foreach ($jar in Get-ChildItem "$Server\mods\*.jar" | Where-Object { $f = $_.Nam
       }
       $p.entries = @($new)
     }
+    if ($tier) {
+      $changed = $true; $rewarded += $who
+      Set-Prop $t 'pools' (@($t.pools | Where-Object { $_ }) + @($tier.kits | ForEach-Object { ('{"rolls":1,"entries":[{"type":"minecraft:loot_table","value":"serverbalance:' + $_ + '"}]}') | ConvertFrom-Json }))
+    }
     if (-not $changed) { continue }
     # creepers whose only drop was filler give gunpowder like a normal creeper
     if ($e.FullName -match 'creeperoverhaul' -and ($t | ConvertTo-Json -Depth 50) -notmatch 'gunpowder') {
@@ -115,4 +152,4 @@ foreach ($jar in Get-ChildItem "$Server\mods\*.jar" | Where-Object { $f = $_.Nam
   }
   $z.Dispose()
 }
-"$n loot tables written: $gone junk drops removed, $cut made rarer"
+"$n loot tables written: $gone junk drops removed, $cut made rarer, $($rewarded.Count) bosses with rewards: $($rewarded -join ', ')"

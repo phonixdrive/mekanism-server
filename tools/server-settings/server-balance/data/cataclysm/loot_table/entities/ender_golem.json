@@ -1,0 +1,1 @@
+{"pools":[{"name":"ender_golem","rolls":1,"entries":[{"type":"minecraft:item","name":"cataclysm:void_core","weight":20}]},{"rolls":1,"entries":[{"type":"minecraft:loot_table","value":"serverbalance:boss_medium"}]}]}

@@ -1,0 +1,1 @@
+{"pools":[{"name":"ignited_revenant","rolls":1,"entries":[{"type":"minecraft:item","name":"cataclysm:burning_ashes","weight":20}]},{"rolls":1,"entries":[{"type":"minecraft:loot_table","value":"serverbalance:boss_small"}]}]}

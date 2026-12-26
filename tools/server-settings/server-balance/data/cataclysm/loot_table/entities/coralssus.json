@@ -1,0 +1,1 @@
+{"pools":[{"name":"coralssus","rolls":1,"entries":[{"type":"minecraft:item","name":"cataclysm:coral_chunk","weight":20}]},{"rolls":1,"entries":[{"type":"minecraft:loot_table","value":"serverbalance:boss_small"}]}]}
