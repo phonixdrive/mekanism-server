@@ -132,6 +132,18 @@
         "desc":  "Configuration Library for Minecraft Mods"
     },
     {
+        "name":  "Clumps",
+        "slug":  "clumps",
+        "version":  "19.0.0.1",
+        "file":  "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+        "serverOnly":  true,
+        "clientOnly":  false,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/clumps",
+        "icon":  "https://cdn.modrinth.com/data/Wnxd13zP/6a965bb7974c3e759a53a1c89c35de4acd4cf86a_96.webp",
+        "desc":  "Clumps XP orbs together to reduce lag"
+    },
+    {
         "name":  "Collective",
         "slug":  "collective",
         "version":  "1.21.1-9.8-fabric+forge+neo",
@@ -264,6 +276,18 @@
         "desc":  "Adds Factory Blocks to Minecraft"
     },
     {
+        "name":  "FerriteCore",
+        "slug":  "ferrite-core",
+        "version":  "7.0.3-neoforge",
+        "file":  "ferritecore-7.0.3-neoforge.jar",
+        "serverOnly":  true,
+        "clientOnly":  false,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/ferrite-core",
+        "icon":  "https://cdn.modrinth.com/data/uXXizFIs/222a126f26f8f9ae1eb339f3b767677f18bff31f_96.webp",
+        "desc":  "Memory usage optimizations"
+    },
+    {
         "name":  "FramedBlocks",
         "slug":  "framedblocks",
         "version":  "10.6.3",
@@ -286,6 +310,18 @@
         "url":  "https://modrinth.com/mod/geckolib",
         "icon":  "https://cdn.modrinth.com/data/8BmcQJ2H/012d1aadbc754995de66e8c149a56aa10b63fe05_96.webp",
         "desc":  "A 3D animation library for entities, blocks, items, armor, and more!"
+    },
+    {
+        "name":  "Get It Together, Drops!",
+        "slug":  "get-it-together-drops",
+        "version":  "v1.4",
+        "file":  "getittogetherdrops-neoforge-1.21.5-1.4.jar",
+        "serverOnly":  true,
+        "clientOnly":  false,
+        "shader":  false,
+        "url":  "https://modrinth.com/mod/get-it-together-drops",
+        "icon":  "https://cdn.modrinth.com/data/T0OUgf8P/0db08b635bd5ad7eea705f5e8640e8757fa5c556_96.webp",
+        "desc":  "Adds tags and configuration options for defining how dropped items should combine."
     },
     {
         "name":  "The Graveyard (Fabric/Neoforge)",
@@ -377,7 +413,7 @@
         "version":  "mc1.21.1-0.15.4-neoforge",
         "file":  "lithium-neoforge-0.15.4+mc1.21.1.jar",
         "serverOnly":  false,
-        "clientOnly":  true,
+        "clientOnly":  false,
         "shader":  false,
         "url":  "https://modrinth.com/mod/lithium",
         "icon":  "https://cdn.modrinth.com/data/gvQqBUqZ/bcc8686c13af0143adf4285d741256af824f70b7_96.webp",

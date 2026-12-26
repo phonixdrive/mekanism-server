@@ -17,7 +17,9 @@ function Set-Key($file, $pairs) {
 }
 
 Set-Key "$Server\config\hordes-common.toml" @{
-  hordeSpawnDays = '7'; enableMobInfection = 'false'; infectPlayers = 'false'
+  hordeSpawnDays = '3'; enableMobInfection = 'false'; infectPlayers = 'false'
+  # hordes grow by (multiplier - 1) per scheduled horde, so 1.02 every 3 days grows at the same pace as 1.05 every 7
+  hordeSpawnMultiplier = '1.02'; hordeSpawnMax = '100'; hordePathingInterval = '30'
   # keep vanilla behaviour: undead burn by day, zombie villagers can be cured
   zombiesBurn = 'true'; skeletonsBurn = 'true'; zombieVillagersCanBeCured = 'true'
 }

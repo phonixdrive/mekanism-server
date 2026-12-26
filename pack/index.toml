@@ -130,6 +130,11 @@ hash = "c83da9d4c0c8e025687c0714ac833b26dbc776cb08dcbc30e3d2615e26f307ee"
 metafile = true
 
 [[files]]
+file = "mods/clumps.pw.toml"
+hash = "11813cb29d0ee6c7dcd0a4b00bc1fb203c8ef8215166aa506672e9c8a093696b"
+metafile = true
+
+[[files]]
 file = "mods/collective.pw.toml"
 hash = "f0849c4f691296e8b4b1edd50fb4851f37ee3b8eac525dda4f354d9742db75cb"
 metafile = true
@@ -175,6 +180,11 @@ hash = "51bca99b490652646bdaafb0600ea21e43751a695270541587906fc6e5591a49"
 metafile = true
 
 [[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "5d423cd56c479d783c67d1840be017206e91de3374142402a04b3601a035e480"
+metafile = true
+
+[[files]]
 file = "mods/framedblocks.pw.toml"
 hash = "cab86c4de5f7f79c71ab0e8334e4862c2984f8333a7780fc6b7e0d0b5c449331"
 metafile = true
@@ -182,6 +192,11 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "22f2fc21400406970452e2afb0897e535ccd5edb5369ec21a757bd00944b5c58"
+metafile = true
+
+[[files]]
+file = "mods/get-it-together-drops.pw.toml"
+hash = "b2293c03ce3af09f3158b9ed58b97dc4901c9b8c8f4aff695d8d64b53845dc79"
 metafile = true
 
 [[files]]
@@ -216,7 +231,7 @@ metafile = true
 
 [[files]]
 file = "mods/lithium.pw.toml"
-hash = "6c111cbb647f5b7d14c0a97ec8424529547ed51bb85277ceafacef5af286d79e"
+hash = "0e0741b80e88af33f1ee2d3d74e1afc895463b7f2a36de588ab1d4b2fac00e99"
 metafile = true
 
 [[files]]

@@ -6,8 +6,8 @@ param(
   [string]$PackUrl = ''   # e.g. https://USER.github.io/REPO/pack/pack.toml
 )
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
-# libraries that only server-only mods need (Modrinth marks them optional on clients)
-$ServerOnly = @('craterlib')
+# only the server needs these (Modrinth marks them optional on clients)
+$ServerOnly = @('craterlib', 'ferrite-core', 'clumps')
 [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
 $root = Split-Path $PSScriptRoot -Parent
 $pack = Join-Path $root 'pack'
